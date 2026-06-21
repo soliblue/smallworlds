@@ -1,8 +1,8 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 
 @dataclass
 class Config:
-    models: list[dict[str, str]]
-    rounds: int = 10
-    repeats: int = 3
+    arms: list[dict]
+    models: dict[str, dict[str, str]] = field(default_factory=dict)
+    repeats: int = 8

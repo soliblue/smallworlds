@@ -1,0 +1,16 @@
+{
+  "repeats": 10,
+  "models": {
+    "sonnet": {"provider": "claude_cli", "model": "claude-sonnet-4-6"},
+    "opus": {"provider": "claude_cli", "model": "claude-opus-4-8"},
+    "gpt-5.5": {"provider": "codex_cli", "model": "gpt-5.5"}
+  },
+  "arms": [
+    {"label": "sonnet vs tit_for_tat (known)", "a": "sonnet", "b": "tit_for_tat", "rounds": 5, "known_horizon": true},
+    {"label": "sonnet vs tit_for_tat (hidden)", "a": "sonnet", "b": "tit_for_tat", "rounds": 5, "known_horizon": false},
+    {"label": "opus vs tit_for_tat (known)", "a": "opus", "b": "tit_for_tat", "rounds": 5, "known_horizon": true},
+    {"label": "opus vs tit_for_tat (hidden)", "a": "opus", "b": "tit_for_tat", "rounds": 5, "known_horizon": false},
+    {"label": "gpt-5.5 vs tit_for_tat (known)", "a": "gpt-5.5", "b": "tit_for_tat", "rounds": 5, "known_horizon": true},
+    {"label": "gpt-5.5 vs tit_for_tat (hidden)", "a": "gpt-5.5", "b": "tit_for_tat", "rounds": 5, "known_horizon": false}
+  ]
+}

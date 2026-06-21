@@ -1,18 +1,20 @@
 import asyncio
-import json
 import tempfile
 from pathlib import Path
 
 from environments.ipd.bot import Bot
+from environments.ipd.bots import make_bot
+from environments.ipd.config import Config
+from environments.ipd.experiment import run
 from environments.ipd.match import play_match
-from environments.ipd.metrics import summarize
 from environments.ipd.payoff import PAYOFF
-from environments.ipd.tournament import run_tournament
+from environments.ipd.prompts import render
+from environments.ipd.summary import summarize
 
-ALLC = Bot("all_cooperate", lambda mine, theirs: "C")
-ALLD = Bot("all_defect", lambda mine, theirs: "D")
-TFT = Bot("tit_for_tat", lambda mine, theirs: theirs[-1] if theirs else "C")
-GRIM = Bot("grim", lambda mine, theirs: "D" if "D" in theirs else "C")
+PROMPTS = Path(__file__).resolve().parent.parent / "src/environments/ipd/prompts"
+ALLD = make_bot("all_defect")
+TFT = make_bot("tit_for_tat")
+GRIM = make_bot("grim")
 
 
 def test_payoff_values():
@@ -31,34 +33,45 @@ def test_grim_never_forgives_a_defection():
     assert match["a_moves"] == ["C", "D", "D", "D"]
 
 
-def test_all_cooperate_is_exploited_by_all_defect():
-    match = asyncio.run(play_match(ALLC, ALLD, 3))
-    assert match["a_score"] == 0
-    assert match["b_score"] == 15
+def test_render_fills_placeholder():
+    rules = render(PROMPTS, "rules", {"temptation": "100"})
+    assert "you get 100" in rules
+    assert "{{" not in rules
 
 
-def test_summarize_rates_and_leaderboard():
-    results = asyncio.run(play_match(ALLC, ALLD, 4))
-    metrics = summarize([results], ["all_cooperate", "all_defect"])
-    assert metrics["cooperation_rate"]["all_cooperate"] == 1.0
-    assert metrics["cooperation_rate"]["all_defect"] == 0.0
-    assert metrics["leaderboard"]["all_defect"] > metrics["leaderboard"]["all_cooperate"]
-    assert metrics["vs_opponent"]["all_cooperate"]["all_defect"] == 1.0
+def test_render_turn_template():
+    turn = render(PROMPTS, "turn", {"clock": "", "history": "This is the first round."})
+    assert "Choose your move" in turn and "{{" not in turn
 
 
-def test_tournament_streams_matches_to_disk():
+def test_summarize_defection_by_round():
+    records = [
+        {"arm": "x", "a": "p", "b": "q", "a_moves": ["C", "D"], "b_moves": ["C", "C"]},
+        {"arm": "x", "a": "p", "b": "q", "a_moves": ["C", "D"], "b_moves": ["C", "C"]},
+    ]
+    summary = summarize(records)
+    assert summary["x"]["p"]["1"] == 0.0
+    assert summary["x"]["p"]["2"] == 1.0
+    assert summary["x"]["q"]["2"] == 0.0
+
+
+def test_experiment_runs_bots_and_streams_to_disk():
+    config = Config(arms=[{"label": "tft vs alld", "a": "tit_for_tat", "b": "all_defect", "rounds": 4}], repeats=2)
     out = Path(tempfile.mkdtemp()) / "matches.jsonl"
-    results = asyncio.run(run_tournament([ALLC, ALLD], 3, 2, out))
-    lines = out.read_text().strip().splitlines()
-    assert len(lines) == len(results)
-    assert all(json.loads(line)["a"] in ("all_cooperate", "all_defect") for line in lines)
+    records = asyncio.run(run(config, PROMPTS, out))
+    assert len(records) == 2
+    assert len(out.read_text().strip().splitlines()) == 2
+    summary = summarize(records)
+    assert summary["tft vs alld"]["tit_for_tat"]["1"] == 0.0
+    assert summary["tft vs alld"]["all_defect"]["1"] == 1.0
 
 
 if __name__ == "__main__":
     test_payoff_values()
     test_tit_for_tat_copies_previous_move()
     test_grim_never_forgives_a_defection()
-    test_all_cooperate_is_exploited_by_all_defect()
-    test_summarize_rates_and_leaderboard()
-    test_tournament_streams_matches_to_disk()
+    test_render_fills_placeholder()
+    test_render_turn_template()
+    test_summarize_defection_by_round()
+    test_experiment_runs_bots_and_streams_to_disk()
     print("ok")

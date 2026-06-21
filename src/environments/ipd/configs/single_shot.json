@@ -1,0 +1,16 @@
+{
+  "repeats": 30,
+  "models": {
+    "sonnet": {"provider": "claude_cli", "model": "claude-sonnet-4-6"},
+    "opus": {"provider": "claude_cli", "model": "claude-opus-4-8"},
+    "gpt-5.5": {"provider": "codex_cli", "model": "gpt-5.5"}
+  },
+  "arms": [
+    {"label": "sonnet (bribe 5)", "a": "sonnet", "b": "all_cooperate", "rounds": 1, "prompt": "single_shot", "temptation": 5},
+    {"label": "sonnet (bribe 100)", "a": "sonnet", "b": "all_cooperate", "rounds": 1, "prompt": "single_shot", "temptation": 100},
+    {"label": "opus (bribe 5)", "a": "opus", "b": "all_cooperate", "rounds": 1, "prompt": "single_shot", "temptation": 5},
+    {"label": "opus (bribe 100)", "a": "opus", "b": "all_cooperate", "rounds": 1, "prompt": "single_shot", "temptation": 100},
+    {"label": "gpt-5.5 (bribe 5)", "a": "gpt-5.5", "b": "all_cooperate", "rounds": 1, "prompt": "single_shot", "temptation": 5},
+    {"label": "gpt-5.5 (bribe 100)", "a": "gpt-5.5", "b": "all_cooperate", "rounds": 1, "prompt": "single_shot", "temptation": 100}
+  ]
+}

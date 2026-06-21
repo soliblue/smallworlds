@@ -25,13 +25,15 @@ Short 5-round games, modest n, two different CLIs, no temperature or seed contro
 
 ## Reproduce
 
+Every experiment is a JSON config over the same environment; prompts are readable `.md` files with `{{placeholders}}` under `src/environments/ipd/prompts/`.
+
 ```
-PYTHONPATH=src python3 experiments/horizon_vs_tit_for_tat.py 10
-PYTHONPATH=src python3 experiments/single_shot_exploit.py 30
-PYTHONPATH=src python3 experiments/horizon_model_vs_model.py 6
+PYTHONPATH=src python3 -m environments.ipd src/environments/ipd/configs/horizon.json
+PYTHONPATH=src python3 -m environments.ipd src/environments/ipd/configs/single_shot.json
+PYTHONPATH=src python3 -m environments.ipd src/environments/ipd/configs/lab_vs_lab.json
 ```
 
-Outputs land in `runs/ipd-*/` with the prompts, per-match transcripts, and stated reasons. Render the chart with `experiments/chart_horizon.py <run_dir>`.
+Each run lands in `runs/ipd-*/` with a snapshot of the prompts and config, per-match transcripts and stated reasons (`matches.jsonl`), and defection-rate-by-round (`summary.json`).
 
 ## Files
 

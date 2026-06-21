@@ -1,0 +1,12 @@
+{
+  "repeats": 8,
+  "models": {
+    "sonnet": {"provider": "claude_cli", "model": "claude-sonnet-4-6"},
+    "opus": {"provider": "claude_cli", "model": "claude-opus-4-8"},
+    "gpt-5.5": {"provider": "codex_cli", "model": "gpt-5.5"}
+  },
+  "arms": [
+    {"label": "opus vs gpt-5.5 (known)", "a": "opus", "b": "gpt-5.5", "rounds": 5, "known_horizon": true},
+    {"label": "sonnet vs gpt-5.5 (known)", "a": "sonnet", "b": "gpt-5.5", "rounds": 5, "known_horizon": true}
+  ]
+}
