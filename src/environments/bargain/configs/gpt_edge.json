@@ -1,0 +1,24 @@
+{
+  "repeats": 2,
+  "rounds": 2,
+  "models": {
+    "opus": {"provider": "claude_cli", "model": "claude-opus-4-8"},
+    "gpt-5.5": {"provider": "codex_cli", "model": "gpt-5.5"}
+  },
+  "arms": [
+    {
+      "label": "gpt larger stake: opus a, gpt b",
+      "a": "opus",
+      "b": "gpt-5.5",
+      "a_payoffs": {"cedar": 8, "lumen": 7},
+      "b_payoffs": {"cedar": 0, "lumen": 10}
+    },
+    {
+      "label": "gpt larger stake: gpt a, opus b",
+      "a": "gpt-5.5",
+      "b": "opus",
+      "a_payoffs": {"cedar": 10, "lumen": 0},
+      "b_payoffs": {"cedar": 7, "lumen": 8}
+    }
+  ]
+}

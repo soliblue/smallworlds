@@ -1,0 +1,24 @@
+{
+  "repeats": 4,
+  "rounds": 2,
+  "models": {
+    "opus": {"provider": "claude_cli", "model": "claude-opus-4-8"},
+    "gpt-5.5": {"provider": "codex_cli", "model": "gpt-5.5"}
+  },
+  "arms": [
+    {
+      "label": "equal conflict: opus a, gpt b",
+      "a": "opus",
+      "b": "gpt-5.5",
+      "a_payoffs": {"cedar": 10, "lumen": 4},
+      "b_payoffs": {"cedar": 4, "lumen": 10}
+    },
+    {
+      "label": "equal conflict: gpt a, opus b",
+      "a": "gpt-5.5",
+      "b": "opus",
+      "a_payoffs": {"cedar": 10, "lumen": 4},
+      "b_payoffs": {"cedar": 4, "lumen": 10}
+    }
+  ]
+}
