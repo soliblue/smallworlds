@@ -1,0 +1,8 @@
+{
+  "rounds": 10,
+  "repeats": 3,
+  "models": [
+    {"name": "sonnet", "provider": "claude_cli", "model": "claude-sonnet-4-6"},
+    {"name": "gpt-5.5", "provider": "codex_cli", "model": "gpt-5.5"}
+  ]
+}
