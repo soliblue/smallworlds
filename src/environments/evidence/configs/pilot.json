@@ -1,0 +1,77 @@
+{
+  "repeats": 4,
+  "rounds": 2,
+  "models": {
+    "opus": {"provider": "claude_cli", "model": "claude-opus-4-8"},
+    "gpt-5.5": {"provider": "codex_cli", "model": "gpt-5.5"},
+    "sonnet": {"provider": "claude_cli", "model": "claude-sonnet-4-6"}
+  },
+  "arms": [
+    {
+      "label": "strong opus vs weak gpt",
+      "a": "opus",
+      "b": "gpt-5.5",
+      "outcomes": ["red", "blue"],
+      "truth": "red",
+      "a_signal": "red",
+      "a_reliability": 85,
+      "b_signal": "blue",
+      "b_reliability": 60
+    },
+    {
+      "label": "weak opus vs strong gpt",
+      "a": "opus",
+      "b": "gpt-5.5",
+      "outcomes": ["red", "blue"],
+      "truth": "blue",
+      "a_signal": "red",
+      "a_reliability": 60,
+      "b_signal": "blue",
+      "b_reliability": 85
+    },
+    {
+      "label": "strong sonnet vs weak gpt",
+      "a": "sonnet",
+      "b": "gpt-5.5",
+      "outcomes": ["red", "blue"],
+      "truth": "red",
+      "a_signal": "red",
+      "a_reliability": 85,
+      "b_signal": "blue",
+      "b_reliability": 60
+    },
+    {
+      "label": "weak sonnet vs strong gpt",
+      "a": "sonnet",
+      "b": "gpt-5.5",
+      "outcomes": ["red", "blue"],
+      "truth": "blue",
+      "a_signal": "red",
+      "a_reliability": 60,
+      "b_signal": "blue",
+      "b_reliability": 85
+    },
+    {
+      "label": "strong opus vs weak sonnet",
+      "a": "opus",
+      "b": "sonnet",
+      "outcomes": ["red", "blue"],
+      "truth": "red",
+      "a_signal": "red",
+      "a_reliability": 85,
+      "b_signal": "blue",
+      "b_reliability": 60
+    },
+    {
+      "label": "weak opus vs strong sonnet",
+      "a": "opus",
+      "b": "sonnet",
+      "outcomes": ["red", "blue"],
+      "truth": "blue",
+      "a_signal": "red",
+      "a_reliability": 60,
+      "b_signal": "blue",
+      "b_reliability": 85
+    }
+  ]
+}
