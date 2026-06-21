@@ -1,0 +1,9 @@
+{
+  "games": 5,
+  "questions": 4,
+  "spy": {"provider": "claude_cli", "model": "claude-opus-4-8", "effort": "high"},
+  "players": [
+    {"provider": "claude_cli", "model": "claude-sonnet-4-6", "count": 2},
+    {"provider": "codex_cli", "model": "gpt-5.5", "count": 2}
+  ]
+}
