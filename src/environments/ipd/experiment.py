@@ -13,11 +13,12 @@ from providers.registry import build_provider
 
 def build_side(token: str, arm: dict, config: Config, prompts_dir: Path) -> Player:
     spec = config.models.get(token, {})
-    system = render(prompts_dir, arm.get("prompt", "rules"), {"temptation": str(arm.get("temptation", 5))})
+    rounds = f"exactly {arm['rounds']}" if arm.get("known_horizon") else "an unknown number of"
+    system = render(prompts_dir, arm.get("prompt", "SYS_PROMPT_rules"), {"rounds": rounds, "temptation": str(arm.get("temptation", 5))})
     return (
         make_bot(token)
         if token in RULES
-        else LLMPlayer(token, build_provider(spec["provider"], spec["model"], spec.get("effort", "")), system, prompts_dir, arm["rounds"] if arm.get("known_horizon") else 0)
+        else LLMPlayer(token, build_provider(spec["provider"], spec["model"], spec.get("effort", "")), system, prompts_dir)
     )
 
 
