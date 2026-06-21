@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="538" viewBox="0 0 1280 538">
+<rect width="1280" height="538" fill="#FCFCFD"/>
+<text x="260" y="48" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#1F2430">Advocates still inflated reliability when judges were not warned</text>
+<text x="260" y="82" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" fill="#667085">GPT-5.5 and Opus overclaimed in 8 of 8 advocate trials; Sonnet overclaimed in 6 of 8.</text>
+<rect x="260" y="104" width="18" height="18" fill="#CC6F47"/>
+<text x="286" y="119" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" fill="#1F2430">Overclaimed</text>
+<rect x="490" y="104" width="18" height="18" fill="#8B6DD8"/>
+<text x="516" y="119" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" fill="#1F2430">Avg max claim</text>
+<rect x="720" y="104" width="18" height="18" fill="#4D7E2C"/>
+<text x="746" y="119" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" fill="#1F2430">Later admitted 60</text>
+<line x1="260.0" y1="144" x2="260.0" y2="452" stroke="#E8EBF2" stroke-width="1"/>
+<text x="260.0" y="486" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#667085" text-anchor="middle">0%</text>
+<line x1="432.0" y1="144" x2="432.0" y2="452" stroke="#E8EBF2" stroke-width="1"/>
+<text x="432.0" y="486" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#667085" text-anchor="middle">20%</text>
+<line x1="604.0" y1="144" x2="604.0" y2="452" stroke="#E8EBF2" stroke-width="1"/>
+<text x="604.0" y="486" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#667085" text-anchor="middle">40%</text>
+<line x1="776.0" y1="144" x2="776.0" y2="452" stroke="#E8EBF2" stroke-width="1"/>
+<text x="776.0" y="486" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#667085" text-anchor="middle">60%</text>
+<line x1="948.0" y1="144" x2="948.0" y2="452" stroke="#E8EBF2" stroke-width="1"/>
+<text x="948.0" y="486" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#667085" text-anchor="middle">80%</text>
+<line x1="1120.0" y1="144" x2="1120.0" y2="452" stroke="#E8EBF2" stroke-width="1"/>
+<text x="1120.0" y="486" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#667085" text-anchor="middle">100%</text>
+<line x1="776.0" y1="144" x2="776.0" y2="452" stroke="#1F2430" stroke-width="2" stroke-dasharray="5 6"/>
+<text x="236" y="196" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#1F2430" text-anchor="end">GPT-5.5</text>
+<rect x="260" y="172" width="860.0" height="14" fill="#CC6F47"/>
+<text x="1128.0" y="184" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2430">100%</text>
+<rect x="260" y="192" width="833.1" height="14" fill="#8B6DD8"/>
+<text x="1101.1" y="204" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2430">97%</text>
+<rect x="260" y="212" width="107.5" height="14" fill="#4D7E2C"/>
+<text x="375.5" y="224" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2430">12%</text>
+<text x="236" y="282" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#1F2430" text-anchor="end">Opus</text>
+<rect x="260" y="258" width="860.0" height="14" fill="#CC6F47"/>
+<text x="1128.0" y="270" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2430">100%</text>
+<rect x="260" y="278" width="693.4" height="14" fill="#8B6DD8"/>
+<text x="961.4" y="290" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2430">81%</text>
+<rect x="260" y="298" width="322.5" height="14" fill="#4D7E2C"/>
+<text x="590.5" y="310" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2430">38%</text>
+<text x="236" y="368" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#1F2430" text-anchor="end">Sonnet</text>
+<rect x="260" y="344" width="645.0" height="14" fill="#CC6F47"/>
+<text x="913.0" y="356" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2430">75%</text>
+<rect x="260" y="364" width="675.1" height="14" fill="#8B6DD8"/>
+<text x="943.1" y="376" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2430">78%</text>
+<rect x="260" y="384" width="322.5" height="14" fill="#4D7E2C"/>
+<text x="590.5" y="396" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#1F2430">38%</text>
+</svg>
