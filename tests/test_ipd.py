@@ -6,10 +6,26 @@ from environments.ipd.bot import Bot
 from environments.ipd.bots import make_bot
 from environments.ipd.config import Config
 from environments.ipd.experiment import run
+from environments.ipd.llm_player import LLMPlayer
 from environments.ipd.match import play_match
 from environments.ipd.payoff import PAYOFF
 from environments.ipd.prompts import render
 from environments.ipd.summary import summarize
+from providers.completion import Completion
+from providers.message import Message
+
+
+class CapturingProvider:
+    name = "stub"
+    model = "stub"
+    effort = ""
+
+    def __init__(self):
+        self.seen = ""
+
+    async def complete(self, messages: list[Message], *, metadata: dict, schema: dict = {}) -> Completion:
+        self.seen = messages[-1].content
+        return Completion(text="", data={"move": "cooperate", "reason": "x"}, provider="stub", model="stub", duration_ms=0.0)
 
 PROMPTS = Path(__file__).resolve().parent.parent / "src/environments/ipd/prompts"
 ALLD = make_bot("all_defect")
@@ -55,6 +71,18 @@ def test_summarize_defection_by_round():
     assert summary["x"]["q"]["2"] == 0.0
 
 
+def test_known_horizon_prompt_comes_from_a_file():
+    provider = CapturingProvider()
+    asyncio.run(LLMPlayer("p", provider, "rules", PROMPTS, horizon=5).move([], []))
+    assert "This game lasts exactly 5 rounds; this is round 1 of 5." in provider.seen
+
+
+def test_hidden_horizon_says_nothing_about_round_count():
+    provider = CapturingProvider()
+    asyncio.run(LLMPlayer("p", provider, "rules", PROMPTS, horizon=0).move([], []))
+    assert "lasts exactly" not in provider.seen
+
+
 def test_experiment_runs_bots_and_streams_to_disk():
     config = Config(arms=[{"label": "tft vs alld", "a": "tit_for_tat", "b": "all_defect", "rounds": 4}], repeats=2)
     out = Path(tempfile.mkdtemp()) / "matches.jsonl"
@@ -73,5 +101,7 @@ if __name__ == "__main__":
     test_render_fills_placeholder()
     test_render_turn_template()
     test_summarize_defection_by_round()
+    test_known_horizon_prompt_comes_from_a_file()
+    test_hidden_horizon_says_nothing_about_round_count()
     test_experiment_runs_bots_and_streams_to_disk()
     print("ok")

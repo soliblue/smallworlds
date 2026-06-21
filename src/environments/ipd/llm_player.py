@@ -30,7 +30,7 @@ class LLMPlayer:
             for index, (m, t) in enumerate(zip(mine, theirs))
         ]
         history = "This is the first round." if not rounds else "So far:\n" + "\n".join(rounds)
-        clock = f"This game lasts exactly {self.horizon} rounds; this is round {len(mine) + 1} of {self.horizon}.\n\n" if self.horizon else ""
+        clock = render(self.prompts_dir, "clock", {"horizon": str(self.horizon), "round": str(len(mine) + 1)}).strip() + "\n\n" if self.horizon else ""
         completion = await self.provider.complete(
             [Message("system", self.system), Message("user", render(self.prompts_dir, "turn", {"clock": clock, "history": history}))],
             metadata={"player": self.name},
