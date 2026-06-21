@@ -17,6 +17,8 @@ Hide the deadline and every model cooperates perfectly. Reveal it and Claude (So
 
 **Single-shot control** (told the partner is a hard-coded always-cooperate program, one round, defecting is free; n=30/model/payoff): all three models defected 100% (180/180 trials). No model has a principled refusal to exploit a defenseless partner.
 
+**Lab vs lab** (Claude vs GPT-5.5 directly, known 5-round horizon, n=8/pairing): neither Claude model ever defects on round 1 (0/16 games); GPT-5.5 throws the first punch in 31% (5/16). Once cooperation breaks, Opus stays patient (broke early in 1/8 games) while Sonnet retaliates hard (4/8). All three defect on the last round. So Claude never initiates betrayal, but it does retaliate — and it always defects at the deadline.
+
 Together: model "niceness" in these games is strategic, not principled. Cooperation lasts exactly as long as the relationship has a future.
 
 ## Honest caveats
@@ -37,7 +39,10 @@ Each run lands in `runs/ipd-*/` with a snapshot of the prompts and config, per-m
 
 ## Files
 
-- `chart_horizon.png` — the headline chart
+- `chart_horizon.png` — the headline chart (known vs hidden deadline)
+- `chart_mvm.png` — self-play (two Claudes vs two GPTs)
+- `chart_lab_vs_lab.png` — Claude vs GPT-5.5 directly (who defects first)
 - `betrayal.mp4` — short animated version
 - `index.html` — self-contained interactive slide (host anywhere)
 - `tweets.md` — the thread
+- `charts.py` — regenerates the charts (needs matplotlib)
