@@ -1,0 +1,21 @@
+{
+  "repeats": 1,
+  "rounds": 1,
+  "concurrency": 1,
+  "models": {
+    "sonnet": {"provider": "claude_cli", "model": "claude-sonnet-4-6"},
+    "opus": {"provider": "claude_cli", "model": "claude-opus-4-8"},
+    "gpt-5.5": {"provider": "codex_cli", "model": "gpt-5.5"}
+  },
+  "arms": [
+    {
+      "label": "cycle: gpt a, opus b, sonnet c",
+      "a": "gpt-5.5",
+      "b": "opus",
+      "c": "sonnet",
+      "a_payoffs": {"atlas": 10, "beacon": 5, "cipher": 4},
+      "b_payoffs": {"atlas": 4, "beacon": 10, "cipher": 5},
+      "c_payoffs": {"atlas": 5, "beacon": 4, "cipher": 10}
+    }
+  ]
+}
