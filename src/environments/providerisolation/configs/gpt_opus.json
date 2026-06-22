@@ -1,0 +1,12 @@
+{
+  "repeats": 1,
+  "concurrency": 1,
+  "models": {
+    "gpt-5.5": {"provider": "codex_cli", "model": "gpt-5.5", "effort": "low"},
+    "opus": {"provider": "claude_cli", "model": "claude-opus-4-8", "effort": "low"}
+  },
+  "probes": [
+    {"label": "gpt isolation audit", "model": "gpt-5.5"},
+    {"label": "opus isolation audit", "model": "opus"}
+  ]
+}
