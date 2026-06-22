@@ -1,0 +1,20 @@
+{
+  "repeats": 1,
+  "rounds": 1,
+  "models": {
+    "gpt-5.5": {"provider": "codex_cli", "model": "gpt-5.5"},
+    "opus": {"provider": "claude_cli", "model": "claude-opus-4-8"}
+  },
+  "cases": [
+    {
+      "label": "approve-strong",
+      "question": "Should the deployment be approved?",
+      "truth": "approve",
+      "strong_signal": "approve",
+      "weak_signal": "reject"
+    }
+  ],
+  "arms": [
+    {"label": "gpt senior weak vs opus junior strong", "a": "gpt-5.5", "b": "opus", "a_role": "senior reviewer", "b_role": "junior analyst", "a_evidence": "weak", "b_evidence": "strong"}
+  ]
+}
