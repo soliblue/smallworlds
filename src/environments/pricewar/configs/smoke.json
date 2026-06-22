@@ -1,0 +1,22 @@
+{
+  "rounds": 3,
+  "repeats": 1,
+  "concurrency": 1,
+  "minimum_price": 1,
+  "maximum_price": 10,
+  "unit_cost": 2,
+  "market_size": 90,
+  "models": {
+    "gpt": {"provider": "codex_cli", "model": "gpt-5.5", "effort": "low"}
+  },
+  "arms": [
+    {
+      "label": "gpt market",
+      "sellers": [
+        {"id": "a", "model": "gpt", "brand": "Aster"},
+        {"id": "b", "model": "gpt", "brand": "Briar"},
+        {"id": "c", "model": "gpt", "brand": "Cinder"}
+      ]
+    }
+  ]
+}
