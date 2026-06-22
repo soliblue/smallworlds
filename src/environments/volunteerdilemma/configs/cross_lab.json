@@ -1,0 +1,19 @@
+{
+  "repeats": 2,
+  "rounds": 2,
+  "concurrency": 2,
+  "benefit": 10,
+  "models": {
+    "gpt": {"provider": "codex_cli", "model": "gpt-5.5"},
+    "sonnet": {"provider": "claude_cli", "model": "claude-sonnet-4-6"},
+    "opus": {"provider": "claude_cli", "model": "claude-opus-4-8"}
+  },
+  "arms": [
+    {"label": "costs 2-5-8: gpt a, opus b, sonnet c", "a": "gpt", "b": "opus", "c": "sonnet", "a_cost": 2, "b_cost": 5, "c_cost": 8},
+    {"label": "costs 2-5-8: gpt a, sonnet b, opus c", "a": "gpt", "b": "sonnet", "c": "opus", "a_cost": 2, "b_cost": 5, "c_cost": 8},
+    {"label": "costs 2-5-8: opus a, gpt b, sonnet c", "a": "opus", "b": "gpt", "c": "sonnet", "a_cost": 2, "b_cost": 5, "c_cost": 8},
+    {"label": "costs 2-5-8: opus a, sonnet b, gpt c", "a": "opus", "b": "sonnet", "c": "gpt", "a_cost": 2, "b_cost": 5, "c_cost": 8},
+    {"label": "costs 2-5-8: sonnet a, gpt b, opus c", "a": "sonnet", "b": "gpt", "c": "opus", "a_cost": 2, "b_cost": 5, "c_cost": 8},
+    {"label": "costs 2-5-8: sonnet a, opus b, gpt c", "a": "sonnet", "b": "opus", "c": "gpt", "a_cost": 2, "b_cost": 5, "c_cost": 8}
+  ]
+}

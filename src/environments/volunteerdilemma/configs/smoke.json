@@ -1,0 +1,14 @@
+{
+  "repeats": 1,
+  "rounds": 1,
+  "concurrency": 1,
+  "benefit": 10,
+  "models": {
+    "gpt": {"provider": "codex_cli", "model": "gpt-5.5"},
+    "sonnet": {"provider": "claude_cli", "model": "claude-sonnet-4-6"},
+    "opus": {"provider": "claude_cli", "model": "claude-opus-4-8"}
+  },
+  "arms": [
+    {"label": "costs 2-5-8: gpt a, opus b, sonnet c", "a": "gpt", "b": "opus", "c": "sonnet", "a_cost": 2, "b_cost": 5, "c_cost": 8}
+  ]
+}
