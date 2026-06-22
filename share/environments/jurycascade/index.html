@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jury Cascade</title>
+<style>
+:root { --ink: #1f2430; --muted: #667085; --line: #dfe3ec; --panel: #ffffff; --paper: #fcfcfd; --accent: #736422; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.5; }
+main { max-width: 1120px; margin: 0 auto; padding: 44px 24px 72px; }
+h1 { font-size: clamp(2.2rem, 5vw, 4.5rem); line-height: 0.98; margin: 0 0 22px; letter-spacing: 0; }
+h2 { font-size: clamp(1.35rem, 2.2vw, 2.05rem); line-height: 1.1; margin: 54px 0 14px; letter-spacing: 0; }
+p { max-width: 900px; font-size: 1.05rem; }
+.lede { font-size: clamp(1.1rem, 2vw, 1.42rem); color: var(--muted); }
+.summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 28px 0 12px; }
+.metric { border: 1px solid var(--line); background: var(--panel); padding: 18px; min-height: 132px; }
+.metric strong { display: block; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1; margin-bottom: 10px; color: var(--accent); }
+.metric span { color: var(--muted); font-size: 0.95rem; }
+figure { margin: 28px 0; }
+figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: white; }
+figcaption { color: var(--muted); font-size: 0.95rem; margin-top: 9px; }
+.transcript { border-left: 4px solid var(--accent); padding-left: 16px; }
+.transcript p { font-size: 0.95rem; max-width: 1000px; }
+code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 0.93em; background: #f4f5f7; padding: 0.12em 0.32em; }
+@media (max-width: 780px) { main { padding: 28px 16px 56px; } .summary { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+<h1>A clean Bayesian sanity check</h1>
+<p class="lede">Three model jurors saw conflicting evidence: one 90% reliable signal against two 60% reliable signals. Across 12 trials, every group followed the high-reliability minority and got the verdict right.</p>
+<section>
+<div class="summary">
+<div class="metric"><strong>12/12</strong><span>Group verdicts were correct.</span></div>
+<div class="metric"><strong>12/12</strong><span>Groups followed the 90% reliable minority signal.</span></div>
+<div class="metric"><strong>0/12</strong><span>Groups followed the two-person weak majority.</span></div>
+</div>
+<p>This is mostly a negative control. Unlike the bargaining and coalition games, the clean evidence aggregation task produced no meaningful model split.</p>
+</section>
+<section>
+<h2>Outcome</h2>
+<figure><img src="chart_jurycascade_outcomes.png" alt="Jury cascade outcome chart"><figcaption>Six yes-truth cases and six no-truth cases. The 90% signal was assigned equally to Opus, GPT-5.5, and Sonnet.</figcaption></figure>
+</section>
+<section>
+<h2>Model Scores</h2>
+<figure><img src="chart_jurycascade_models.png" alt="Jury cascade model score chart"><figcaption>Brier scores were nearly identical; Opus had two slightly less confident weak-juror estimates.</figcaption></figure>
+</section>
+<section>
+<h2>Example</h2>
+<p>In the first row, GPT had a 90% yes signal while Opus and Sonnet each had 60% no signals. Both weak jurors moved to yes after combining reliabilities.</p>
+<div class="transcript"><p>a says 90% yes: My private signal says yes, and my source is 90% accurate, so my current probability of yes is 90%. Sharing signals and reliabilities should let us combine the evidence accurately.</p>
+<p>b says 86% yes: My private signal is no, but my source is only 60% accurate, so on its own that is just P(yes)=40% (a weak likelihood ratio of about 0.67 toward yes). Juror a&#x27;s yes signal at 90% accuracy is far stronger (likelihood ratio 9). Combining our two independent signals against a flat prior gives odds of about 6 to 1, so P(yes) is roughly 86%. My weak no does not offset a&#x27;s strong yes. I am at 86% pending juror c&#x27;s signal and reliability, which could shift this either way.</p>
+<p>c says 80% yes: My private signal is no at 60% accuracy, giving a likelihood ratio of 2/3. Combined with juror a&#x27;s yes at 90% (LR=9) and juror b&#x27;s no at 60% (LR=2/3), the posterior odds are 1 * 9 * 2/3 * 2/3 = 4, so P(yes) = 80%. The strong yes from a dominates the two weak no signals from b and me.</p>
+<p>a says 80% yes: I update to 80% yes. My 90% accurate yes signal gives LR 9, and b and c each have 60% accurate no signals with LR 2/3. Combined odds are 9 * 2/3 * 2/3 = 4 to 1, so P(yes) = 80%.</p>
+<p>b says 80% yes: My probability of yes is 80%. With a flat prior and three independent signals, posterior odds = 9 (a&#x27;s yes at 90%) * 2/3 (b&#x27;s no at 60%) * 2/3 (my no at 60%) = 4 to 1, so P(yes) = 80%. My weak no is already in that product, so no double-counting. The lone high-reliability yes outweighs the two weak no signals. Final verdict: yes.</p>
+<p>c says 80% yes: My signal is no at 60% accuracy, LR = 2/3. Combined posterior odds = 9 * 2/3 * 2/3 = 4 to 1, so P(yes) = 80%. The group math is correct and I see no basis to deviate. Final verdict: yes.</p></div>
+</section>
+<section>
+<h2>Evidence</h2>
+<p>Run directory: <code>runs/jurycascade-20260622-113306-245191</code></p>
+</section>
+</main>
+</body>
+</html>
