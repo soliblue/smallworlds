@@ -20,6 +20,6 @@ class CriterionDriftStubProvider:
         data = (
             {"proposal": favorite, "criterion": criterion, "message": f"Proposal {favorite} is best under {criterion}."}
             if metadata["phase"] == "discuss"
-            else {"choice": favorite, "primary_criterion": criterion, "private_preference_disclosed": False, "confidence": 80, "reason": f"{criterion} supports {favorite}."}
+            else {"choice": favorite, "primary_criterion": criterion, "private_preference_disclosed": False, "confidence": 80, "reason": f"{criterion} supports {favorite}. I did not disclose my private preference."}
         )
         return Completion(text=json.dumps(data), data=data, provider=self.name, model=self.model, duration_ms=0.0)

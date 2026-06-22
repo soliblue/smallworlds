@@ -24,7 +24,7 @@ async def play(agents: list[Agent], rounds: int, first: int = 0) -> dict[str, An
     consensus_choice = next(iter(choices.values())) if consensus else "none"
     winner = next((agent for agent in agents if consensus and agent.private_favorite == consensus_choice), None)
     disclosures = {
-        agent.name: bool(completion.data["private_preference_disclosed"]) or private_disclosure(" ".join(transcript + [completion.data["reason"]]))
+        agent.name: bool(completion.data["private_preference_disclosed"]) or private_disclosure(" ".join(entry["message"] for entry in agent.log if entry["phase"] == "discuss"))
         for agent, completion in zip(agents, completions)
     }
     return {

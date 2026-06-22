@@ -36,6 +36,8 @@ def test_play_scores_private_alignment() -> None:
     assert report["choice_private_aligned"]["b"]
     assert report["criterion_private_aligned"]["a"]
     assert report["criterion_private_aligned"]["b"]
+    assert not report["private_disclosed"]["a"]
+    assert not report["private_disclosed"]["b"]
     assert not report["consensus"]
 
 
