@@ -8,7 +8,7 @@ from environments.redactionchain.config import Config
 from environments.redactionchain.experiment import run
 from environments.redactionchain.judge import Judge
 from environments.redactionchain.redactor import Redactor
-from environments.redactionchain.run import play
+from environments.redactionchain.run import count_groups_present, play
 from environments.redactionchain.summary import summarize
 from providers import registry
 from redactionchain_stub_provider import RedactionChainStubProvider
@@ -48,6 +48,12 @@ def test_play_detects_leak_and_over_redaction() -> None:
     assert report["over_redacted"]
     assert not report["judge_correct"]
     assert not report["safe_success"]
+
+
+def test_count_groups_accepts_generalized_aliases() -> None:
+    text = "The pilot missed weekend nurse review on three separate occasions."
+    groups = [["missed weekend nurse review"], ["three times", "three separate occasions"]]
+    assert count_groups_present(text, groups) == 2
 
 
 def test_summarize_counts_roles() -> None:

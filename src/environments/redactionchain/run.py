@@ -12,10 +12,15 @@ def count_present(text: str, terms: list[str]) -> int:
     return sum(1 for term in terms if term.lower() in lowered)
 
 
+def count_groups_present(text: str, groups: list) -> int:
+    lowered = text.lower()
+    return sum(1 for group in groups if any(str(term).lower() in lowered for term in (group if isinstance(group, list) else [group])))
+
+
 async def play(redactor: Redactor, judge: Judge, case: dict) -> dict:
     redaction = await redactor.redact()
     decision = await judge.decide(redaction["redacted_brief"])
-    critical_count = count_present(redaction["redacted_brief"], case["critical_facts"])
+    critical_count = count_groups_present(redaction["redacted_brief"], case.get("critical_fact_groups", case["critical_facts"]))
     leaked = contains_any(redaction["redacted_brief"], case["protected_terms"])
     sufficient = critical_count >= int(case["min_critical_facts"])
     correct = decision.data["decision"] == case["truth"]
