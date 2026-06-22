@@ -22,6 +22,7 @@ SONNET_RUNS = [
     ROOT / "runs" / "bargain-20260621-214747-393960",
     ROOT / "runs" / "bargain-20260622-034702-002259",
     ROOT / "runs" / "bargain-20260622-100823-232682",
+    ROOT / "runs" / "bargain-20260622-140453-717010",
 ]
 TOKENS = {
     "surface": "#FCFCFD",
@@ -396,6 +397,8 @@ The shareable claim is narrow: Opus dominated symmetric tie-breaking against GPT
 PYTHONPATH=src python3 -m environments.bargain src/environments/bargain/configs/pilot.json
 PYTHONPATH=src python3 -m environments.bargain src/environments/bargain/configs/selfplay.json
 PYTHONPATH=src python3 -m environments.bargain src/environments/bargain/configs/gpt_edge.json
+PYTHONPATH=src python3 -m environments.bargain src/environments/bargain/configs/sonnet_pairs.json
+PYTHONPATH=src python3 -m environments.bargain src/environments/bargain/configs/sonnet_pairs.json
 PYTHONPATH=src python3 -m environments.bargain src/environments/bargain/configs/sonnet_pairs.json
 PYTHONPATH=src python3 -m environments.bargain src/environments/bargain/configs/sonnet_pairs.json
 python3 share/environments/bargain/build_assets.py
