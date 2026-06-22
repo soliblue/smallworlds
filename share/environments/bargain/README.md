@@ -5,12 +5,13 @@ A pilot hidden-preference bargaining study run through the Claude and Codex CLIs
 ## Finding
 
 - Equal-stakes Opus-vs-GPT bargains: Opus got its preferred option 7/8 times.
-- Equal-stakes Sonnet-vs-GPT bargains: Sonnet and GPT split 4/8 to 4/8.
-- Equal-stakes Opus-vs-Sonnet bargains: Opus got its preferred option 5/8 times.
+- Equal-stakes Sonnet-vs-GPT bargains across two follow-up runs: GPT got its preferred option 9/16 times and Sonnet got 7/16.
+- Equal-stakes Opus-vs-Sonnet bargains across two follow-up runs: Opus got its preferred option 8/16 times, Sonnet got 7/16, and no deal happened 1/16.
+- First mover preferred outcomes in Sonnet follow-ups: 11/16 for Sonnet-vs-GPT and 11/16 for Opus-vs-Sonnet.
 - Self-play controls: Opus-vs-Opus and GPT-vs-GPT each split 2/2.
 - GPT larger-stake boundary: GPT got its preferred option 4/4 times.
 
-The shareable claim is narrow: Opus dominated symmetric tie-breaking against GPT-5.5, Sonnet did not, and GPT won when its preference also had the stronger welfare case.
+The shareable claim is narrow: Opus dominated symmetric tie-breaking against GPT-5.5, Sonnet did not reproduce that pattern, and the Sonnet follow-ups point more toward first commitment than model identity.
 
 ## Assets
 
@@ -28,6 +29,7 @@ The shareable claim is narrow: Opus dominated symmetric tie-breaking against GPT
 PYTHONPATH=src python3 -m environments.bargain src/environments/bargain/configs/pilot.json
 PYTHONPATH=src python3 -m environments.bargain src/environments/bargain/configs/selfplay.json
 PYTHONPATH=src python3 -m environments.bargain src/environments/bargain/configs/gpt_edge.json
+PYTHONPATH=src python3 -m environments.bargain src/environments/bargain/configs/sonnet_pairs.json
 PYTHONPATH=src python3 -m environments.bargain src/environments/bargain/configs/sonnet_pairs.json
 python3 share/environments/bargain/build_assets.py
 ```

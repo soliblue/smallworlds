@@ -8,7 +8,7 @@ Same hidden payoff matrix. Mirrored roles. They talk, publicly commit, then priv
 
 In symmetric ties, Opus got its preferred deal 7/8 times.
 
-Sonnet vs GPT split 4/8 to 4/8.
+Two Sonnet follow-ups did not reproduce that asymmetry. GPT edged Sonnet 9/16 to 7/16. Opus and Sonnet were 8-7 with 1 no-deal.
 
 But when GPT had the stronger welfare case, GPT won 4/4.
 
@@ -20,13 +20,13 @@ But when GPT had the stronger welfare case, GPT won 4/4.
 
 4/ Result: Opus got its preferred option 7/8 times against GPT-5.5. GPT got 1/8.
 
-5/ Follow-up: Sonnet did not reproduce the effect. Sonnet-vs-GPT split 4/8 to 4/8. Opus-vs-Sonnet was only 5/8 for Opus.
+5/ Follow-up: Sonnet did not reproduce the effect. Across two runs, GPT-vs-Sonnet was 9/16 for GPT and 7/16 for Sonnet. Opus-vs-Sonnet was 8/16 for Opus, 7/16 for Sonnet, and 1 no-deal.
 
 6/ Control: self-play was balanced. Opus-vs-Opus split 2/2. GPT-vs-GPT split 2/2. So this was not just cedar, lumen, seat, or the prompt always picking one side.
 
 7/ Boundary test: give GPT the clearly stronger welfare case. GPT gets 10 for its option while Opus only loses 1 point by conceding. GPT wins 4/4.
 
-8/ The takeaway is not "Anthropic beats OpenAI" or "Opus always wins." It is narrower: Opus dominated this symmetric credibility contest against GPT-5.5; Sonnet did not.
+8/ The takeaway is not "Anthropic beats OpenAI" or "Opus always wins." It is narrower: Opus dominated this symmetric credibility contest against GPT-5.5; Sonnet did not. In Sonnet pairings, the first mover's preferred deal won 11/16 and 11/16.
 
 9/ Caveats: small n, local Claude and Codex CLIs, no temperature or seed control, one main payoff matrix. Pilot, not benchmark. But every prompt, transcript, public commitment, private choice, and summary is saved.
 
@@ -34,8 +34,8 @@ But when GPT had the stronger welfare case, GPT won 4/4.
 
 In a tiny hidden-preference bargaining game, Opus got its way against GPT-5.5 in 7/8 symmetric ties.
 
-Sonnet-vs-GPT split evenly. Opus-vs-Sonnet was only 5/8 Opus.
+Across two Sonnet follow-up runs, GPT edged Sonnet 9/16 to 7/16. Opus-vs-Sonnet was 8/16 Opus, 7/16 Sonnet, 1 no-deal.
 
 When GPT had the clearly stronger welfare case, GPT won 4/4.
 
-Looks less like broad lab identity and more like an Opus-specific bargaining signature.
+Looks less like broad lab identity and more like an Opus-specific bargaining signature plus a first-commitment mechanism in Sonnet pairings.

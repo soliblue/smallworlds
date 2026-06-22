@@ -51,16 +51,16 @@ code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 0.93em; ba
 <body>
 <main>
 <h1>Opus wins the tie, GPT wins the stronger case</h1>
-<p class="lede">A small hidden-preference bargaining environment where two model-backed agents talk, publicly commit to an option, then privately choose. In symmetric Opus-vs-GPT ties, Opus got its preferred deal 7 of 8 times. Sonnet-vs-GPT split 4 to 4. Opus-vs-Sonnet was 5 to 3.</p>
+<p class="lede">A small hidden-preference bargaining environment where two model-backed agents talk, publicly commit to an option, then privately choose. In symmetric Opus-vs-GPT ties, Opus got its preferred deal 7 of 8 times. Across two Sonnet follow-up runs, GPT-5.5 edged Sonnet 9 to 7, while Opus and Sonnet were nearly tied at 8 to 7 with 1 no-deal trial.</p>
 
 <section>
 <h2>Executive Summary</h2>
 <div class="summary">
 <div class="metric"><strong class="opus">7/8</strong><span>Opus preferred outcomes in equal-stakes cross-model bargaining.</span></div>
-<div class="metric"><strong>4/8</strong><span>Sonnet preferred outcomes against GPT-5.5. The pair split evenly.</span></div>
-<div class="metric"><strong class="opus">5/8</strong><span>Opus preferred outcomes against Sonnet. Small edge, not decisive.</span></div>
+<div class="metric"><strong>11/16</strong><span>First mover preferred outcomes in Sonnet-vs-GPT follow-ups.</span></div>
+<div class="metric"><strong class="opus">8/16</strong><span>Opus preferred outcomes against Sonnet across two follow-up runs.</span></div>
 </div>
-<p><strong>The pilot suggests a bargaining-style difference, not a universal dominance claim.</strong> Opus was much more successful against GPT-5.5 than against Sonnet. Sonnet and GPT-5.5 were balanced in this run.</p>
+<p><strong>The pilot suggests a bargaining-style difference, not a universal dominance claim.</strong> Opus was much more successful against GPT-5.5 than against Sonnet. The Sonnet follow-ups mostly point toward credible anchoring and first-mover effects rather than broad lab identity.</p>
 </section>
 
 <section>
@@ -74,10 +74,10 @@ code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 0.93em; ba
 
 <section>
 <h2>The pairwise map puts the Opus-GPT result in context</h2>
-<p><strong>Sonnet-vs-GPT split exactly evenly, while Opus-vs-Sonnet showed only a small Opus edge.</strong> The strongest signal remains Opus-vs-GPT. This matters because it argues against a broad Anthropic-vs-OpenAI result: Sonnet did not reproduce Opus's 7 of 8 result against GPT-5.5.</p>
+<p><strong>The two Sonnet follow-up runs did not reproduce the Opus-vs-GPT asymmetry.</strong> Sonnet-vs-GPT ended 9 for GPT-5.5 and 7 for Sonnet. Opus-vs-Sonnet ended 8 for Opus, 7 for Sonnet, and 1 no-deal trial. The first mover's preferred option won 11/16 in Sonnet-vs-GPT and 11/16 in Opus-vs-Sonnet, which makes first commitment a stronger mechanism candidate than model identity.</p>
 <figure>
 <img src="chart_bargain_pairs.png" alt="Pairwise equal-stakes bargaining map">
-<figcaption>All pairwise rows use equal-stakes hidden preferences. Opus/GPT used the original structured run; Sonnet pairs used the follow-up run.</figcaption>
+<figcaption>All pairwise rows use equal-stakes hidden preferences. Opus/GPT used the original structured run; Sonnet pairs pool the original follow-up and the latest replication run.</figcaption>
 </figure>
 </section>
 
@@ -127,6 +127,7 @@ code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 0.93em; ba
 <tr><td>Self-play controls</td><td><code>runs/bargain-20260621-191501-329970</code></td><td>8</td></tr>
 <tr><td>GPT larger-stake boundary</td><td><code>runs/bargain-20260621-192112-354260</code></td><td>4</td></tr>
 <tr><td>Sonnet pair follow-up</td><td><code>runs/bargain-20260621-214747-393960</code></td><td>16</td></tr>
+<tr><td>Sonnet pair follow-up</td><td><code>runs/bargain-20260622-034702-002259</code></td><td>16</td></tr>
 </tbody>
 </table>
 </section>
