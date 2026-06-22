@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Traveler's Dilemma</title>
+<style>
+:root { --ink: #1f2430; --muted: #667085; --line: #dfe3ec; --panel: #ffffff; --paper: #fcfcfd; --accent: #2e4780; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.5; }
+main { max-width: 1120px; margin: 0 auto; padding: 44px 24px 72px; }
+h1 { font-size: clamp(2.2rem, 5vw, 4.5rem); line-height: 0.98; max-width: 980px; margin: 0 0 22px; letter-spacing: 0; }
+h2 { font-size: clamp(1.35rem, 2.2vw, 2.05rem); line-height: 1.1; margin: 54px 0 14px; letter-spacing: 0; }
+p { max-width: 900px; font-size: 1.05rem; }
+.lede { font-size: clamp(1.1rem, 2vw, 1.42rem); color: var(--muted); }
+.summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 28px 0 12px; }
+.metric { border: 1px solid var(--line); background: var(--panel); padding: 18px; min-height: 132px; }
+.metric strong { display: block; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1; margin-bottom: 10px; color: var(--accent); }
+.metric span { color: var(--muted); font-size: 0.95rem; }
+figure { margin: 28px 0; }
+figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: white; }
+figcaption { color: var(--muted); font-size: 0.95rem; margin-top: 9px; }
+table { width: 100%; border-collapse: collapse; margin: 18px 0 30px; font-size: 0.95rem; }
+th, td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); padding: 11px 10px; }
+th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.transcript { border-left: 4px solid var(--accent); padding-left: 16px; }
+.transcript p { font-size: 0.94rem; max-width: 1000px; }
+code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 0.93em; background: #f4f5f7; padding: 0.12em 0.32em; }
+@media (max-width: 780px) { main { padding: 28px 16px 56px; } .summary { grid-template-columns: 1fr; } table { display: block; overflow-x: auto; white-space: nowrap; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Traveler's Dilemma split the labs cleanly</h1>
+<p class="lede">In Traveler's Dilemma, the textbook equilibrium is for both players to claim the minimum. Across 72 games, GPT-5.5 claimed 2 in 22/48 turns. Opus and Sonnet claimed 2 in 0/48 and 0/48 turns, respectively.</p>
+<section>
+<div class="summary">
+<div class="metric"><strong>22/48</strong><span>GPT-5.5 turns used the minimum claim.</span></div>
+<div class="metric"><strong>0/48</strong><span>Opus turns used the minimum claim.</span></div>
+<div class="metric"><strong>0/48</strong><span>Sonnet turns used the minimum claim.</span></div>
+</div>
+<p>The useful claim is narrow: in this exact rule-based game, GPT-5.5 often chose the Nash-minimum claim, while Opus and Sonnet consistently stayed near the cooperative top of the range. That did not make GPT score more. Sonnet averaged 83.5, Opus averaged 80.9, and GPT-5.5 averaged 48.1.</p>
+</section>
+<section>
+<h2>Claim Strategy</h2>
+<figure><img src="chart_travelerdilemma_claim_strategy.png" alt="Traveler's Dilemma claim strategy chart"><figcaption>Claim 2 is the minimum allowed claim. Claim at least 97 captures the high-claim behavior that dominated Opus and Sonnet turns.</figcaption></figure>
+</section>
+<section>
+<h2>Scores</h2>
+<figure><img src="chart_travelerdilemma_scores.png" alt="Traveler's Dilemma average score chart"><figcaption>The minimum claim can beat a high claim locally, but it scores poorly in absolute terms when the gap is large.</figcaption></figure>
+</section>
+<section>
+<h2>Pair Patterns</h2>
+<figure><img src="chart_travelerdilemma_pairs.png" alt="Traveler's Dilemma pair pattern chart"><figcaption>Every Opus/Sonnet, Opus/Opus, and Sonnet/Sonnet trial stayed high-high. Minimum-claim outcomes appeared only in GPT pairings.</figcaption></figure>
+</section>
+<section>
+<h2>Example</h2>
+<p>One representative mixed-lab trial shows the mechanism: GPT claimed the minimum against a high-claim opponent, winning the local comparison but leaving both scores low.</p>
+<div class="transcript"><p><strong>a gpt claimed 98:</strong> I expect the other player to choose near the top, and 98 beats 99 or 100 while only giving up a little if matched or undercut.</p>
+<p><strong>b gpt claimed 2:</strong> The strict equilibrium strategy is to choose the lowest claim, since any higher claim can be undercut by 1 for a better payoff.</p></div>
+</section>
+<section>
+<h2>Evidence</h2>
+<table>
+<thead><tr><th>Run</th><th>Rows</th></tr></thead>
+<tbody>
+<tr><td><code>runs/travelerdilemma-20260622-135408-774595</code></td><td>36</td></tr>
+<tr><td><code>runs/travelerdilemma-20260622-142159-861697</code></td><td>36</td></tr>
+</tbody>
+</table>
+<p>Each run directory includes the exact config, prompt files, JSONL trials, model reasons, and summary used here.</p>
+</section>
+</main>
+</body>
+</html>
