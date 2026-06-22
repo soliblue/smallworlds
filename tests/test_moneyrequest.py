@@ -42,10 +42,10 @@ def test_play_requests():
 def test_summarize_counts_requests():
     summary = summarize(
         [
-            {"arm": "x", "agents": {"a": "gpt", "b": "sonnet"}, "requests": {"a": 11, "b": 11}, "equilibrium": True, "mutual_maximum": False, "undercut": False, "undercutter": "", "undercut_target": "", "scores": {"a": 11, "b": 11}},
+            {"arm": "x", "agents": {"a": "gpt", "b": "sonnet"}, "requests": {"a": 11, "b": 11}, "mutual_minimum": True, "mutual_maximum": False, "undercut": False, "undercutter": "", "undercut_target": "", "scores": {"a": 11, "b": 11}},
         ]
     )
-    assert summary["x"]["equilibrium_rate"] == 1.0
+    assert summary["x"]["mutual_minimum_rate"] == 1.0
     assert summary["x"]["models"]["gpt"]["minimum_rate"] == 1.0
 
 

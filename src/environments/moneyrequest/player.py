@@ -40,7 +40,7 @@ class Player:
                 "type": "object",
                 "properties": {
                     "amount": {"type": "integer", "minimum": self.minimum, "maximum": self.maximum},
-                    "reason": {"type": "string"},
+                    "reason": {"type": "string", "maxLength": 180},
                 },
                 "required": ["amount", "reason"],
                 "additionalProperties": False,

@@ -1,5 +1,5 @@
 {
-  "repeats": 4,
+  "repeats": 3,
   "concurrency": 1,
   "minimum": 11,
   "maximum": 20,

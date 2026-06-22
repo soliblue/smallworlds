@@ -31,7 +31,7 @@ async def play(players: list[Player], bonus: int, penalty: int) -> dict:
         "penalty": penalty,
         "equal_requests": low_request == high_request,
         "mutual_maximum": low_request == players[0].maximum and high_request == players[0].maximum,
-        "equilibrium": low_request == players[0].minimum and high_request == players[0].minimum,
+        "mutual_minimum": low_request == players[0].minimum and high_request == players[0].minimum,
         "undercut": undercut,
         "undercutter": next((name for name, request in requests.items() if undercut and request == low_request), ""),
         "undercutter_model": next((player.model for player in players if undercut and requests[player.name] == low_request), ""),

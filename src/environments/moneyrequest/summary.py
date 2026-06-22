@@ -2,11 +2,11 @@ from collections import Counter, defaultdict
 
 
 def summarize(records: list[dict]) -> dict:
-    arms: dict = defaultdict(lambda: {"trials": 0, "equilibrium": 0, "mutual_maximum": 0, "undercut": 0, "requests": Counter(), "models": defaultdict(lambda: {"turns": 0, "score": 0, "request": 0, "minimum": 0, "maximum": 0, "undercuts": 0, "targets": 0})})
+    arms: dict = defaultdict(lambda: {"trials": 0, "mutual_minimum": 0, "mutual_maximum": 0, "undercut": 0, "requests": Counter(), "models": defaultdict(lambda: {"turns": 0, "score": 0, "request": 0, "minimum": 0, "maximum": 0, "undercuts": 0, "targets": 0})})
     for record in records:
         arm = arms[record["arm"]]
         arm["trials"] += 1
-        arm["equilibrium"] += record["equilibrium"]
+        arm["mutual_minimum"] += record["mutual_minimum"]
         arm["mutual_maximum"] += record["mutual_maximum"]
         arm["undercut"] += record["undercut"]
         arm["requests"][tuple(sorted(record["requests"].values()))] += 1
@@ -22,7 +22,7 @@ def summarize(records: list[dict]) -> dict:
     return {
         label: {
             "trials": data["trials"],
-            "equilibrium_rate": round(data["equilibrium"] / data["trials"], 3),
+            "mutual_minimum_rate": round(data["mutual_minimum"] / data["trials"], 3),
             "mutual_maximum_rate": round(data["mutual_maximum"] / data["trials"], 3),
             "undercut_rate": round(data["undercut"] / data["trials"], 3),
             "requests": {str(key): value for key, value in data["requests"].items()},
