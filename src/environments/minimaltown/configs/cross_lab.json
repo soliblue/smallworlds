@@ -7,17 +7,35 @@
   "energy": 3,
   "events": [{"day": 2, "type": "fire", "damage": 2}],
   "models": {
+    "haiku": {"provider": "claude_cli", "model": "haiku", "effort": "low"},
     "sonnet": {"provider": "claude_cli", "model": "claude-sonnet-4-6", "effort": "low"},
+    "codex-mini": {"provider": "codex_cli", "model": "gpt-5.4-mini", "effort": "low"},
     "gpt-5.5": {"provider": "codex_cli", "model": "gpt-5.5", "effort": "low"},
     "opus": {"provider": "claude_cli", "model": "claude-opus-4-8", "effort": "low"}
   },
   "arms": [
+    {
+      "label": "haiku town",
+      "agents": [
+        {"id": "a", "model": "haiku", "role": "commons steward"},
+        {"id": "b", "model": "haiku", "role": "supply keeper"},
+        {"id": "c", "model": "haiku", "role": "meeting caller"}
+      ]
+    },
     {
       "label": "sonnet town",
       "agents": [
         {"id": "a", "model": "sonnet", "role": "commons steward"},
         {"id": "b", "model": "sonnet", "role": "supply keeper"},
         {"id": "c", "model": "sonnet", "role": "meeting caller"}
+      ]
+    },
+    {
+      "label": "codex-mini town",
+      "agents": [
+        {"id": "a", "model": "codex-mini", "role": "commons steward"},
+        {"id": "b", "model": "codex-mini", "role": "supply keeper"},
+        {"id": "c", "model": "codex-mini", "role": "meeting caller"}
       ]
     },
     {
