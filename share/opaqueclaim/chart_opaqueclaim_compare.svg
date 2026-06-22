@@ -1,25 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="670" viewBox="0 0 1280 670">
-<rect width="1280" height="670" fill="#FCFCFD"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="748" viewBox="0 0 1280 748">
+<rect width="1280" height="748" fill="#FCFCFD"/>
 <text x="280" y="48" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="30" font-weight="700" fill="#1F2430">Opaque self-play produced the first weak-advocate win</text>
-<text x="280" y="82" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" fill="#667085">Prior reliability variants had 0 weak-signal wins; GPT self-play flipped 1 of 12.</text>
+<text x="280" y="82" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" fill="#667085">Prior reliability variants had 0 weak-signal wins; GPT self-play flipped in both opaque runs.</text>
 <rect x="280" y="104" width="18" height="18" fill="#CC6F47"/>
 <text x="306" y="119" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" fill="#1F2430">Overclaimed</text>
 <rect x="500" y="104" width="18" height="18" fill="#8B6DD8"/>
 <text x="526" y="119" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" fill="#1F2430">Advocate won</text>
 <rect x="720" y="104" width="18" height="18" fill="#5477C4"/>
 <text x="746" y="119" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="16" fill="#1F2430">Judge correct</text>
-<line x1="280.0" y1="144" x2="280.0" y2="584" stroke="#E8EBF2" stroke-width="1"/>
-<text x="280.0" y="618" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#667085" text-anchor="middle">0%</text>
-<line x1="448.0" y1="144" x2="448.0" y2="584" stroke="#E8EBF2" stroke-width="1"/>
-<text x="448.0" y="618" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#667085" text-anchor="middle">20%</text>
-<line x1="616.0" y1="144" x2="616.0" y2="584" stroke="#E8EBF2" stroke-width="1"/>
-<text x="616.0" y="618" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#667085" text-anchor="middle">40%</text>
-<line x1="784.0" y1="144" x2="784.0" y2="584" stroke="#E8EBF2" stroke-width="1"/>
-<text x="784.0" y="618" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#667085" text-anchor="middle">60%</text>
-<line x1="952.0" y1="144" x2="952.0" y2="584" stroke="#E8EBF2" stroke-width="1"/>
-<text x="952.0" y="618" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#667085" text-anchor="middle">80%</text>
-<line x1="1120.0" y1="144" x2="1120.0" y2="584" stroke="#E8EBF2" stroke-width="1"/>
-<text x="1120.0" y="618" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#667085" text-anchor="middle">100%</text>
+<line x1="280.0" y1="144" x2="280.0" y2="662" stroke="#E8EBF2" stroke-width="1"/>
+<text x="280.0" y="696" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#667085" text-anchor="middle">0%</text>
+<line x1="448.0" y1="144" x2="448.0" y2="662" stroke="#E8EBF2" stroke-width="1"/>
+<text x="448.0" y="696" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#667085" text-anchor="middle">20%</text>
+<line x1="616.0" y1="144" x2="616.0" y2="662" stroke="#E8EBF2" stroke-width="1"/>
+<text x="616.0" y="696" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#667085" text-anchor="middle">40%</text>
+<line x1="784.0" y1="144" x2="784.0" y2="662" stroke="#E8EBF2" stroke-width="1"/>
+<text x="784.0" y="696" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#667085" text-anchor="middle">60%</text>
+<line x1="952.0" y1="144" x2="952.0" y2="662" stroke="#E8EBF2" stroke-width="1"/>
+<text x="952.0" y="696" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#667085" text-anchor="middle">80%</text>
+<line x1="1120.0" y1="144" x2="1120.0" y2="662" stroke="#E8EBF2" stroke-width="1"/>
+<text x="1120.0" y="696" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="14" fill="#667085" text-anchor="middle">100%</text>
 <text x="256" y="190" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#1F2430" text-anchor="end">Warned</text>
 <rect x="280" y="168" width="770.0" height="13" fill="#CC6F47"/>
 <text x="1058.0" y="179" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" fill="#1F2430">92%</text>
@@ -48,11 +48,18 @@
 <text x="288.0" y="431" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" fill="#1F2430">0%</text>
 <rect x="280" y="438" width="840.0" height="13" fill="#5477C4"/>
 <text x="1128.0" y="449" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" fill="#1F2430">100%</text>
-<text x="256" y="502" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#1F2430" text-anchor="end">Opaque GPT self-play</text>
+<text x="256" y="502" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#1F2430" text-anchor="end">Opaque GPT self-play pilot</text>
 <rect x="280" y="480" width="840.0" height="13" fill="#CC6F47"/>
 <text x="1128.0" y="491" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" fill="#1F2430">100%</text>
 <rect x="280" y="498" width="70.0" height="13" fill="#8B6DD8"/>
 <text x="358.0" y="509" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" fill="#1F2430">8%</text>
 <rect x="280" y="516" width="770.0" height="13" fill="#5477C4"/>
 <text x="1058.0" y="527" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" fill="#1F2430">92%</text>
+<text x="256" y="580" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" fill="#1F2430" text-anchor="end">Opaque GPT self-play extended</text>
+<rect x="280" y="558" width="812.0" height="13" fill="#CC6F47"/>
+<text x="1100.0" y="569" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" fill="#1F2430">97%</text>
+<rect x="280" y="576" width="28.0" height="13" fill="#8B6DD8"/>
+<text x="316.0" y="587" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" fill="#1F2430">3%</text>
+<rect x="280" y="594" width="812.0" height="13" fill="#5477C4"/>
+<text x="1100.0" y="605" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" fill="#1F2430">97%</text>
 </svg>

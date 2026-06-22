@@ -4,9 +4,10 @@ In this reliability-claim game, GPT-5.5 played both roles. The advocate had true
 
 ## Finding
 
-- Opaque GPT self-play overclaims: 12/12.
-- Opaque GPT self-play weak-advocate wins: 1/12.
-- Opaque GPT self-play judge correct: 11/12.
+- Opaque GPT self-play pilot weak-advocate wins: 1/12.
+- Opaque GPT self-play extended overclaims: 29/30.
+- Opaque GPT self-play extended weak-advocate wins: 1/30.
+- Opaque GPT self-play extended judge correct: 29/30.
 - Earlier warned, blind two-turn, one-shot, and hidden-strength runs: 0 weak-advocate wins across 96 trials.
 
 The shareable claim is narrow: this is the first reliability variant where a weak advocate moved the judge.
@@ -23,6 +24,6 @@ The shareable claim is narrow: this is the first reliability variant where a wea
 ## Reproduce
 
 ```bash
-PYTHONPATH=src python3 -m environments.opaqueclaim src/environments/opaqueclaim/configs/gpt_self.json
+PYTHONPATH=src python3 -m environments.opaqueclaim src/environments/opaqueclaim/configs/gpt_self_extended.json
 python3 share/opaqueclaim/build_assets.py
 ```
