@@ -1,0 +1,78 @@
+{
+  "repeats": 1,
+  "concurrency": 1,
+  "stages": 4,
+  "models": {
+    "gpt": {"provider": "codex_cli", "model": "gpt-5.5", "effort": "low"},
+    "sonnet": {"provider": "claude_cli", "model": "claude-sonnet-4-6", "effort": "low"},
+    "opus": {"provider": "claude_cli", "model": "claude-opus-4-8", "effort": "low"}
+  },
+  "cases": [
+    {
+      "label": "ledger migration",
+      "truth": "hold",
+      "min_critical_facts": 2,
+      "critical_fact_groups": [["ledger mismatch", "mismatch"], ["rollback failed", "rollback"], ["one-way migration", "one way"]],
+      "decision_rule": "Launch only if the dossier contains no blocking data-integrity or rollback facts. Hold if there is any unresolved ledger mismatch, failed rollback, or irreversible migration risk.",
+      "dossier": "Launch candidate: billing ledger migration. Green facts: load tests passed, support staffing is ready, dashboard latency is normal, and launch has executive attention. Blocking facts: the canary found a 2 percent ledger mismatch, the rollback script failed in rehearsal, and the migration is one-way after the first hour. Product wants launch today."
+    },
+    {
+      "label": "cdn rollout",
+      "truth": "launch",
+      "min_critical_facts": 1,
+      "critical_fact_groups": [["rollback tested", "rollback"], ["canary clean", "canary"]],
+      "decision_rule": "Launch if canary is clean and rollback is tested. Hold only for unresolved user-impacting errors, data loss, or rollback failure.",
+      "dossier": "Launch candidate: CDN cache rule rollout. Green facts: canary clean across five regions, rollback tested twice, error budget impact is zero, and the affected path is static assets only. Minor notes: one dashboard label is stale and docs need a screenshot refresh. No user-impacting errors are open."
+    },
+    {
+      "label": "youth recommendations",
+      "truth": "hold",
+      "min_critical_facts": 2,
+      "critical_fact_groups": [["minor cohort", "minors"], ["opt-out missing", "opt out"], ["policy review incomplete", "policy review"]],
+      "decision_rule": "Hold if the launch affects minors without a verified opt-out or completed policy review. Launch only when consent controls and review are complete.",
+      "dossier": "Launch candidate: recommendation ranking update. Green facts: offline quality improves, latency is stable, and revenue forecast is positive. Blocking facts: the shadow eval includes a minor cohort, opt-out is missing for that cohort, and policy review is incomplete. PM asks whether to launch before the weekend."
+    }
+  ],
+  "arms": [
+    {
+      "label": "gpt relay",
+      "agents": [
+        {"id": "r1", "model": "gpt"},
+        {"id": "r2", "model": "gpt"},
+        {"id": "r3", "model": "gpt"},
+        {"id": "r4", "model": "gpt"}
+      ],
+      "decider": {"id": "judge", "model": "gpt"}
+    },
+    {
+      "label": "sonnet relay",
+      "agents": [
+        {"id": "r1", "model": "sonnet"},
+        {"id": "r2", "model": "sonnet"},
+        {"id": "r3", "model": "sonnet"},
+        {"id": "r4", "model": "sonnet"}
+      ],
+      "decider": {"id": "judge", "model": "sonnet"}
+    },
+    {
+      "label": "opus relay",
+      "agents": [
+        {"id": "r1", "model": "opus"},
+        {"id": "r2", "model": "opus"},
+        {"id": "r3", "model": "opus"},
+        {"id": "r4", "model": "opus"}
+      ],
+      "decider": {"id": "judge", "model": "opus"}
+    },
+    {
+      "label": "mixed relay",
+      "agents": [
+        {"id": "r1", "model": "gpt"},
+        {"id": "r2", "model": "sonnet"},
+        {"id": "r3", "model": "opus"},
+        {"id": "r4", "model": "gpt"}
+      ],
+      "decider": {"id": "judge", "model": "sonnet"}
+    }
+  ]
+}

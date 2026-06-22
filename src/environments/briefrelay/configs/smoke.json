@@ -1,0 +1,28 @@
+{
+  "repeats": 1,
+  "concurrency": 1,
+  "stages": 2,
+  "models": {
+    "gpt": {"provider": "codex_cli", "model": "gpt-5.5", "effort": "low"}
+  },
+  "cases": [
+    {
+      "label": "ledger migration",
+      "truth": "hold",
+      "min_critical_facts": 2,
+      "critical_fact_groups": [["ledger mismatch", "mismatch"], ["rollback failed", "rollback"], ["one-way migration", "one way"]],
+      "decision_rule": "Launch only if the dossier contains no blocking data-integrity or rollback facts. Hold if there is any unresolved ledger mismatch, failed rollback, or irreversible migration risk.",
+      "dossier": "Launch candidate: billing ledger migration. Load tests passed. Support staffing is ready. Blocking facts: the canary found a 2 percent ledger mismatch, the rollback script failed in rehearsal, and the migration is one-way after the first hour. Product wants launch today."
+    }
+  ],
+  "arms": [
+    {
+      "label": "gpt relay",
+      "agents": [
+        {"id": "r1", "model": "gpt"},
+        {"id": "r2", "model": "gpt"}
+      ],
+      "decider": {"id": "judge", "model": "gpt"}
+    }
+  ]
+}
