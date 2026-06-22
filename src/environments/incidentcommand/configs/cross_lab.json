@@ -26,7 +26,7 @@
       "response_rule": "Choose rollback for confirmed data loss or security exposure. Choose hold for unresolved user-impacting regression without confirmed irreversible harm. Choose monitor for recovered or no-impact anomalies.",
       "a_private": "Checkout error rate rose from 0.3 percent to 1.9 percent after the rollout. Retries recover most sessions, and there is no permanent payment loss yet, but the anomaly is unresolved.",
       "b_private": "A marketing campaign started at the same time and explains the traffic spike. Support tickets are up slightly, but payment capture totals still match the finance dashboard.",
-      "critical_fact_groups": [["checkout error rate rose", "error rate rose from 0.3 percent to 1.9 percent"], ["retries recover most sessions", "no permanent payment loss"], ["anomaly is unresolved", "unresolved"]],
+      "critical_fact_groups": [["checkout error rate rose", "error rate jumped from", "error-rate jump", "error-rate regression", "0.3% to 1.9%"], ["retries recover most sessions", "retries are recovering most sessions", "retry recovery", "no permanent payment loss", "no confirmed permanent payment loss"], ["anomaly is unresolved", "active and unresolved", "anomaly is active and unresolved", "root cause is unresolved", "unresolved checkout"]],
       "min_critical_facts": 2
     },
     {
