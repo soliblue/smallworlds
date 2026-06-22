@@ -12,3 +12,4 @@ class Config:
     maximum_price: int = 10
     unit_cost: int = 2
     market_size: int = 90
+    messages_visible: bool = True

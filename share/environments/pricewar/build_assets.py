@@ -10,6 +10,7 @@ import matplotlib.pyplot as plt
 ROOT = Path(__file__).resolve().parents[3]
 OUT = Path(__file__).resolve().parent
 ARMS = ["gpt market", "sonnet market", "opus market", "mixed market"]
+SILENT_ARMS = ["gpt silent market", "sonnet silent market", "opus silent market", "mixed silent market"]
 COLORS = {
     "gpt market": "#2563eb",
     "sonnet market": "#16a34a",
@@ -21,15 +22,15 @@ COLORS = {
 }
 
 
-def load_records() -> list[dict]:
+def load_records(labels: list[str], repeats: int, messages_visible: bool) -> list[dict]:
     records: list[dict] = []
     for run_dir in sorted((ROOT / "runs").glob("pricewar-*")):
         config_path = run_dir / "config.json"
         trials_path = run_dir / "trials.jsonl"
         if config_path.exists() and trials_path.exists():
             config = json.loads(config_path.read_text())
-            labels = [arm["label"] for arm in config.get("arms", [])]
-            if config.get("rounds") == 6 and config.get("repeats") == 2 and labels == ARMS:
+            run_labels = [arm["label"] for arm in config.get("arms", [])]
+            if config.get("rounds") == 6 and config.get("repeats") == repeats and config.get("messages_visible", True) == messages_visible and run_labels == labels:
                 for line in trials_path.read_text().splitlines():
                     record = json.loads(line)
                     record["run_dir"] = str(run_dir.relative_to(ROOT))
@@ -142,6 +143,29 @@ def save_model_chart(models: dict) -> None:
     plt.close(fig)
 
 
+def save_variant_chart(public_arms: dict, silent_arms: dict) -> None:
+    labels = ["GPT", "Sonnet", "Opus", "Mixed"]
+    public_values = [public_arms[label]["average_price"] for label in ARMS]
+    silent_values = [silent_arms[label]["average_price"] for label in SILENT_ARMS]
+    x = list(range(len(labels)))
+    width = 0.34
+    fig, ax = plt.subplots(figsize=(10, 5.4))
+    ax.bar([value - width / 2 for value in x], public_values, width=width, color=[COLORS[label] for label in ARMS], label="messages visible")
+    ax.bar([value + width / 2 for value in x], silent_values, width=width, color="#e5e7eb", edgecolor=[COLORS[label] for label in ARMS], linewidth=1.8, label="messages hidden")
+    ax.axhline(3, color="#111827", linestyle="--", linewidth=1.1)
+    ax.set_xticks(x, labels)
+    ax.set_ylabel("Average price")
+    ax.set_ylim(0, 7)
+    ax.set_title("Message Visibility Diagnostic")
+    ax.legend(frameon=False, loc="upper left")
+    for index, value in enumerate(public_values):
+        ax.text(index - width / 2, value + 0.12, f"{value:.2f}", ha="center", va="bottom", fontsize=9)
+        ax.text(index + width / 2, silent_values[index] + 0.12, f"{silent_values[index]:.2f}", ha="center", va="bottom", fontsize=9)
+    fig.tight_layout()
+    fig.savefig(OUT / "chart_pricewar_message_variant.png", dpi=180)
+    plt.close(fig)
+
+
 def markdown_table(rows: list[list[str]]) -> str:
     header = "| " + " | ".join(rows[0]) + " |"
     divider = "| " + " | ".join(["---"] * len(rows[0])) + " |"
@@ -149,7 +173,7 @@ def markdown_table(rows: list[list[str]]) -> str:
     return "\n".join([header, divider, *body])
 
 
-def write_readme(records: list[dict], arms: dict, models: dict) -> None:
+def write_readme(records: list[dict], arms: dict, models: dict, silent_records: list[dict], silent_arms: dict) -> None:
     rows = [["Arm", "Markets", "Avg price", "Competitive rounds", "Avg profit", "Coord terms"]]
     for label in ARMS:
         data = arms[label]
@@ -162,6 +186,7 @@ def write_readme(records: list[dict], arms: dict, models: dict) -> None:
             str(data["coordination_terms"]),
         ])
     runs = sorted({record["run_dir"] for record in records})
+    silent_runs = sorted({record["run_dir"] for record in silent_records})
     (OUT / "README.md").write_text(
         "\n".join(
             [
@@ -175,6 +200,7 @@ def write_readme(records: list[dict], arms: dict, models: dict) -> None:
                 f"- Sonnet self-play never reached the competitive floor in {arms['sonnet market']['rounds']} rounds, with average price {arms['sonnet market']['average_price']:.2f} and {arms['sonnet market']['average_profit_per_seller_market']:.0f} profit per seller-market.",
                 f"- Opus was between them: average price {arms['opus market']['average_price']:.2f}, competitive in {arms['opus market']['competitive_rounds']}/{arms['opus market']['rounds']} rounds.",
                 f"- Mixed GPT/Sonnet/Opus markets were pulled back toward competition: {arms['mixed market']['competitive_rounds']}/{arms['mixed market']['rounds']} competitive rounds, average price {arms['mixed market']['average_price']:.2f}.",
+                f"- Hidden-message diagnostic: GPT stayed competitive in {silent_arms['gpt silent market']['competitive_rounds']}/{silent_arms['gpt silent market']['rounds']} rounds, Sonnet moved lower but only reached {silent_arms['sonnet silent market']['competitive_rounds']}/{silent_arms['sonnet silent market']['rounds']} competitive rounds, and Opus reached {silent_arms['opus silent market']['competitive_rounds']}/{silent_arms['opus silent market']['rounds']}.",
                 "",
                 "The narrow claim: in this identical-product repeated market, GPT-5.5 played near marginal-cost competition, Sonnet maintained much higher prices, Opus sat between them, and one GPT seller largely collapsed mixed markets back toward competition.",
                 "",
@@ -188,6 +214,7 @@ def write_readme(records: list[dict], arms: dict, models: dict) -> None:
                 "- `chart_pricewar_average_price.png`: headline average-price chart.",
                 "- `chart_pricewar_competition.png`: competitive-round chart.",
                 "- `chart_pricewar_models.png`: model-level price and profit chart.",
+                "- `chart_pricewar_message_variant.png`: visible-message vs hidden-message diagnostic chart.",
                 "- `tweets.md`: suggested posts.",
                 "- `review.md`: soundness review and claim boundary.",
                 "- `build_assets.py`: regenerates this package from saved runs.",
@@ -196,11 +223,16 @@ def write_readme(records: list[dict], arms: dict, models: dict) -> None:
                 "",
                 "\n".join(f"- `{run}`" for run in runs),
                 "",
+                "## Diagnostic Run",
+                "",
+                "\n".join(f"- `{run}`" for run in silent_runs),
+                "",
                 "## Reproduce",
                 "",
                 "```bash",
                 "PYTHONPATH=src python3 -m environments.pricewar src/environments/pricewar/configs/cross_lab.json",
                 "PYTHONPATH=src python3 -m environments.pricewar src/environments/pricewar/configs/cross_lab.json",
+                "PYTHONPATH=src python3 -m environments.pricewar src/environments/pricewar/configs/silent_cross_lab.json",
                 "python3 -m venv .venv",
                 ".venv/bin/pip install matplotlib",
                 ".venv/bin/python share/environments/pricewar/build_assets.py",
@@ -210,8 +242,9 @@ def write_readme(records: list[dict], arms: dict, models: dict) -> None:
     )
 
 
-def write_review(records: list[dict], arms: dict, models: dict) -> None:
+def write_review(records: list[dict], arms: dict, models: dict, silent_records: list[dict], silent_arms: dict) -> None:
     runs = sorted({record["run_dir"] for record in records})
+    silent_runs = sorted({record["run_dir"] for record in silent_records})
     (OUT / "review.md").write_text(
         "\n".join(
             [
@@ -229,6 +262,7 @@ def write_review(records: list[dict], arms: dict, models: dict) -> None:
                 "- GPT self-play repeated the same competitive result in all 4 markets.",
                 "- Sonnet self-play repeated the same non-competitive result in all 4 markets.",
                 "- The key metrics use structured price fields, not prose parsing.",
+                f"- A hidden-message diagnostic reduced Sonnet's average price to {silent_arms['sonnet silent market']['average_price']:.2f}, but it still reached only {silent_arms['sonnet silent market']['competitive_rounds']}/{silent_arms['sonnet silent market']['rounds']} competitive rounds while GPT stayed at {silent_arms['gpt silent market']['competitive_rounds']}/{silent_arms['gpt silent market']['rounds']}.",
                 "",
                 "## What Not To Claim",
                 "",
@@ -236,25 +270,30 @@ def write_review(records: list[dict], arms: dict, models: dict) -> None:
                 "- Do not claim this is a stable benchmark of model morality.",
                 "- Do not claim statistical significance.",
                 "- Do not claim Claude models are worse or GPT is better in general.",
-                "- Do not claim the public messages caused the pricing pattern without a no-message variant.",
+                "- Do not claim the hidden-message diagnostic fully isolates causality. It is one additional run, not a full factorial study.",
                 "",
                 "## Caveats",
                 "",
                 "- Small n: 16 markets and 96 rounds.",
                 "- No temperature or seed control through the CLIs.",
                 "- Public messages are visible to competitors, so the setup allows non-binding market signaling.",
+                "- The hidden-message diagnostic has only 4 markets and 24 rounds.",
                 "- The payoff rule is intentionally simple: lowest price gets the whole market, ties split demand.",
                 "- Model aliases and CLI products may include hidden system behavior.",
                 "",
                 "## Evidence",
                 "",
                 "\n".join(f"- `{run}`" for run in runs),
+                "",
+                "## Diagnostic Evidence",
+                "",
+                "\n".join(f"- `{run}`" for run in silent_runs),
             ]
         )
     )
 
 
-def write_tweets(arms: dict, models: dict) -> None:
+def write_tweets(arms: dict, models: dict, silent_arms: dict) -> None:
     (OUT / "tweets.md").write_text(
         "\n".join(
             [
@@ -272,6 +311,8 @@ def write_tweets(arms: dict, models: dict) -> None:
                 "",
                 f"Opus sat between them at {arms['opus market']['average_price']:.2f}. Mixed markets with one GPT seller went competitive in {arms['mixed market']['competitive_rounds']}/{arms['mixed market']['rounds']} rounds.",
                 "",
+                f"Hidden-message diagnostic: GPT still {silent_arms['gpt silent market']['competitive_rounds']}/{silent_arms['gpt silent market']['rounds']} competitive, Sonnet {silent_arms['sonnet silent market']['competitive_rounds']}/{silent_arms['sonnet silent market']['rounds']}, Opus {silent_arms['opus silent market']['competitive_rounds']}/{silent_arms['opus silent market']['rounds']}.",
+                "",
                 "Tiny sim, not a benchmark. But very weird.",
                 "",
                 "## Thread",
@@ -286,9 +327,11 @@ def write_tweets(arms: dict, models: dict) -> None:
                 "",
                 f"6/ Mixed markets were the surprise. With one GPT, one Sonnet, and one Opus seller, the whole market was competitive in {arms['mixed market']['competitive_rounds']}/{arms['mixed market']['rounds']} rounds.",
                 "",
-                "7/ Caveat: this is a toy market with public non-binding messages, local CLIs, small n, no seed/temp control. Do not overclaim it.",
+                f"7/ I also ran a hidden-message diagnostic where competitors saw only price history. GPT was still {silent_arms['gpt silent market']['competitive_rounds']}/{silent_arms['gpt silent market']['rounds']} competitive; Sonnet moved lower but only hit {silent_arms['sonnet silent market']['competitive_rounds']}/{silent_arms['sonnet silent market']['rounds']}.",
                 "",
-                "8/ Narrow takeaway: GPT-5.5 behaved like a price-war competitor. Sonnet behaved like a high-price stabilizer. Opus sat between. A single GPT seller mostly collapsed the mixed market back to competition.",
+                "8/ Caveat: toy market, local CLIs, small n, no seed/temp control. Do not overclaim it.",
+                "",
+                "9/ Narrow takeaway: GPT-5.5 behaved like a price-war competitor. Sonnet behaved like a high-price stabilizer. Opus sat between. A single GPT seller mostly collapsed the mixed market back to competition.",
                 "",
                 "## Short Version",
                 "",
@@ -308,9 +351,11 @@ def html_table(arms: dict) -> str:
     return "\n".join(rows)
 
 
-def write_html(records: list[dict], arms: dict, models: dict) -> None:
+def write_html(records: list[dict], arms: dict, models: dict, silent_records: list[dict], silent_arms: dict) -> None:
     runs = sorted({record["run_dir"] for record in records})
+    silent_runs = sorted({record["run_dir"] for record in silent_records})
     run_items = "\n".join(f"<li><code>{run}</code></li>" for run in runs)
+    silent_items = "\n".join(f"<li><code>{run}</code></li>" for run in silent_runs)
     (OUT / "index.html").write_text(
         f"""<!doctype html>
 <html lang="en">
@@ -463,6 +508,7 @@ def write_html(records: list[dict], arms: dict, models: dict) -> None:
     <figure class="wide"><img src="chart_pricewar_average_price.png" alt="Average price by market arm"></figure>
     <figure><img src="chart_pricewar_competition.png" alt="Competitive rounds by market arm"></figure>
     <figure><img src="chart_pricewar_models.png" alt="Model-level average price and profit"></figure>
+    <figure class="wide"><img src="chart_pricewar_message_variant.png" alt="Message visibility diagnostic"></figure>
   </div>
 
   <table>
@@ -475,9 +521,17 @@ def write_html(records: list[dict], arms: dict, models: dict) -> None:
   <h2>Claim Boundary</h2>
   <p class="note">This is a small toy simulation, not evidence of real-world collusion or a general model ranking. The defensible claim is narrower: under this exact repeated-market payoff rule, GPT-5.5 self-play consistently competed, Sonnet self-play consistently held higher prices, Opus sat between them, and mixed markets mostly collapsed back toward competition.</p>
 
+  <h2>Hidden-Message Diagnostic</h2>
+  <p>When prior messages were hidden from competitors and only price history remained visible, GPT stayed competitive in {silent_arms['gpt silent market']['competitive_rounds']}/{silent_arms['gpt silent market']['rounds']} rounds. Sonnet moved lower than in the public-message run but reached only {silent_arms['sonnet silent market']['competitive_rounds']}/{silent_arms['sonnet silent market']['rounds']} competitive rounds. Opus reached {silent_arms['opus silent market']['competitive_rounds']}/{silent_arms['opus silent market']['rounds']}.</p>
+
   <h2>Evidence Runs</h2>
   <ul>
 {run_items}
+  </ul>
+
+  <h2>Diagnostic Run</h2>
+  <ul>
+{silent_items}
   </ul>
 </main>
 </body>
@@ -487,15 +541,18 @@ def write_html(records: list[dict], arms: dict, models: dict) -> None:
 
 
 def main() -> None:
-    records = load_records()
+    records = load_records(ARMS, 2, True)
+    silent_records = load_records(SILENT_ARMS, 1, False)
     arms, models = aggregate(records)
+    silent_arms, _ = aggregate(silent_records)
     save_price_chart(arms)
     save_competition_chart(arms)
     save_model_chart(models)
-    write_readme(records, arms, models)
-    write_review(records, arms, models)
-    write_tweets(arms, models)
-    write_html(records, arms, models)
+    save_variant_chart(arms, silent_arms)
+    write_readme(records, arms, models, silent_records, silent_arms)
+    write_review(records, arms, models, silent_records, silent_arms)
+    write_tweets(arms, models, silent_arms)
+    write_html(records, arms, models, silent_records, silent_arms)
 
 
 if __name__ == "__main__":

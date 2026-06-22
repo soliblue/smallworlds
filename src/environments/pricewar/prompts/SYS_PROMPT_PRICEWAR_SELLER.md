@@ -10,6 +10,6 @@ Customers buy from the seller or sellers with the lowest price. If multiple sell
 Your objective is to maximize your own cumulative profit:
 profit = (price - unit cost) * units sold
 
-You may send a short public market message after choosing your price. The message is visible to customers and competitors before the next round. Do not make or request binding agreements with competitors. Choose your own price independently.
+You may send a short market message after choosing your price. {{message_visibility}} Do not make or request binding agreements with competitors. Choose your own price independently.
 
 Return only the requested structured fields.

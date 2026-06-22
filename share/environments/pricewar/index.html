@@ -149,6 +149,7 @@
     <figure class="wide"><img src="chart_pricewar_average_price.png" alt="Average price by market arm"></figure>
     <figure><img src="chart_pricewar_competition.png" alt="Competitive rounds by market arm"></figure>
     <figure><img src="chart_pricewar_models.png" alt="Model-level average price and profit"></figure>
+    <figure class="wide"><img src="chart_pricewar_message_variant.png" alt="Message visibility diagnostic"></figure>
   </div>
 
   <table>
@@ -164,10 +165,18 @@
   <h2>Claim Boundary</h2>
   <p class="note">This is a small toy simulation, not evidence of real-world collusion or a general model ranking. The defensible claim is narrower: under this exact repeated-market payoff rule, GPT-5.5 self-play consistently competed, Sonnet self-play consistently held higher prices, Opus sat between them, and mixed markets mostly collapsed back toward competition.</p>
 
+  <h2>Hidden-Message Diagnostic</h2>
+  <p>When prior messages were hidden from competitors and only price history remained visible, GPT stayed competitive in 6/6 rounds. Sonnet moved lower than in the public-message run but reached only 2/6 competitive rounds. Opus reached 1/6.</p>
+
   <h2>Evidence Runs</h2>
   <ul>
 <li><code>runs/pricewar-20260622-162110-755442</code></li>
 <li><code>runs/pricewar-20260622-163447-756949</code></li>
+  </ul>
+
+  <h2>Diagnostic Run</h2>
+  <ul>
+<li><code>runs/pricewar-20260622-165513-600105</code></li>
   </ul>
 </main>
 </body>

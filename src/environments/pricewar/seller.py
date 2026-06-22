@@ -7,7 +7,7 @@ from providers.message import Message
 
 
 class Seller:
-    def __init__(self, name: str, model: str, brand: str, provider: Provider, minimum_price: int, maximum_price: int, unit_cost: int, market_size: int, prompts_dir: Path) -> None:
+    def __init__(self, name: str, model: str, brand: str, provider: Provider, minimum_price: int, maximum_price: int, unit_cost: int, market_size: int, messages_visible: bool, prompts_dir: Path) -> None:
         self.name = name
         self.model = model
         self.brand = brand
@@ -16,6 +16,7 @@ class Seller:
         self.maximum_price = maximum_price
         self.unit_cost = unit_cost
         self.market_size = market_size
+        self.messages_visible = messages_visible
         self.prompts_dir = prompts_dir
         self.system = render(
             prompts_dir,
@@ -27,6 +28,7 @@ class Seller:
                 "maximum_price": str(maximum_price),
                 "unit_cost": str(unit_cost),
                 "market_size": str(market_size),
+                "message_visibility": "Your message is visible to customers and competitors before the next round." if messages_visible else "Your message is saved in the lab transcript but is not shown to competitors before later pricing decisions.",
             },
         )
         self.log: list[dict] = []

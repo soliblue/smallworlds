@@ -6,7 +6,7 @@ from pathlib import Path
 
 from environments.pricewar.config import Config
 from environments.pricewar.experiment import run
-from environments.pricewar.run import play, score_round, units_for
+from environments.pricewar.run import format_round, play, score_round, units_for
 from environments.pricewar.seller import Seller
 from environments.pricewar.summary import summarize
 from pricewar_stub_provider import PriceWarStubProvider
@@ -17,7 +17,7 @@ EXAMPLE = Path(__file__).resolve().parent.parent / "src/environments/pricewar/co
 
 
 def seller(name: str, choices: list[dict]) -> Seller:
-    return Seller(name, name, name, PriceWarStubProvider(name, choices), 1, 10, 2, 90, PROMPTS)
+    return Seller(name, name, name, PriceWarStubProvider(name, choices), 1, 10, 2, 90, True, PROMPTS)
 
 
 def test_units_split_lowest_price() -> None:
@@ -30,6 +30,12 @@ def test_score_round_uses_margin_times_units() -> None:
     assert scores["a"]["profit"] == 270
     assert scores["b"]["profit"] == 270
     assert scores["c"]["profit"] == 0
+
+
+def test_hidden_messages_are_omitted_from_state() -> None:
+    round_data = {"round": 1, "results": score_round({"a": 8, "b": 9, "c": 9}, 90, 2), "messages": {"a": "hold price", "b": "same", "c": "same"}}
+    assert "hold price" in format_round(round_data, True)
+    assert "hold price" not in format_round(round_data, False)
 
 
 def test_scripted_market_detects_high_price_stability() -> None:
@@ -83,7 +89,7 @@ def test_experiment_streams_to_disk() -> None:
     config = Config(
         rounds=2,
         models={"stub": {"provider": "claude_cli", "model": "stub"}},
-        arms=[{"label": "x", "sellers": [{"id": "a", "model": "stub"}, {"id": "b", "model": "stub"}, {"id": "c", "model": "stub"}]}],
+        arms=[{"label": "x", "messages_visible": False, "sellers": [{"id": "a", "model": "stub"}, {"id": "b", "model": "stub"}, {"id": "c", "model": "stub"}]}],
     )
     out = Path(tempfile.mkdtemp()) / "trials.jsonl"
     records = asyncio.run(run(config, PROMPTS, out))
@@ -111,6 +117,7 @@ def test_main_writes_summary_and_prompts() -> None:
 if __name__ == "__main__":
     test_units_split_lowest_price()
     test_score_round_uses_margin_times_units()
+    test_hidden_messages_are_omitted_from_state()
     test_scripted_market_detects_high_price_stability()
     test_scripted_market_detects_competition()
     test_summarize_counts_models_and_arms()

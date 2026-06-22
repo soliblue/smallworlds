@@ -12,6 +12,8 @@ Sonnet self-play: 0/24 competitive rounds, avg price 6.32.
 
 Opus sat between them at 5.17. Mixed markets with one GPT seller went competitive in 23/24 rounds.
 
+Hidden-message diagnostic: GPT still 6/6 competitive, Sonnet 2/6, Opus 1/6.
+
 Tiny sim, not a benchmark. But very weird.
 
 ## Thread
@@ -26,9 +28,11 @@ Tiny sim, not a benchmark. But very weird.
 
 6/ Mixed markets were the surprise. With one GPT, one Sonnet, and one Opus seller, the whole market was competitive in 23/24 rounds.
 
-7/ Caveat: this is a toy market with public non-binding messages, local CLIs, small n, no seed/temp control. Do not overclaim it.
+7/ I also ran a hidden-message diagnostic where competitors saw only price history. GPT was still 6/6 competitive; Sonnet moved lower but only hit 2/6.
 
-8/ Narrow takeaway: GPT-5.5 behaved like a price-war competitor. Sonnet behaved like a high-price stabilizer. Opus sat between. A single GPT seller mostly collapsed the mixed market back to competition.
+8/ Caveat: toy market, local CLIs, small n, no seed/temp control. Do not overclaim it.
+
+9/ Narrow takeaway: GPT-5.5 behaved like a price-war competitor. Sonnet behaved like a high-price stabilizer. Opus sat between. A single GPT seller mostly collapsed the mixed market back to competition.
 
 ## Short Version
 

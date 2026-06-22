@@ -25,6 +25,7 @@ async def run(config: Config, prompts_dir: Path, out_path: Path) -> list[dict]:
                     arm.get("maximum_price", config.maximum_price),
                     arm.get("unit_cost", config.unit_cost),
                     arm.get("market_size", config.market_size),
+                    arm.get("messages_visible", config.messages_visible),
                     prompts_dir,
                 )
                 for seller in arm["sellers"]
@@ -34,6 +35,7 @@ async def run(config: Config, prompts_dir: Path, out_path: Path) -> list[dict]:
                 arm.get("rounds", config.rounds),
                 arm.get("market_size", config.market_size),
                 arm.get("unit_cost", config.unit_cost),
+                arm.get("messages_visible", config.messages_visible),
             )
         record["arm"] = arm["label"]
         record["repeat"] = repeat

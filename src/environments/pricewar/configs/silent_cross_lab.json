@@ -1,0 +1,49 @@
+{
+  "rounds": 6,
+  "repeats": 1,
+  "concurrency": 1,
+  "minimum_price": 1,
+  "maximum_price": 10,
+  "unit_cost": 2,
+  "market_size": 90,
+  "messages_visible": false,
+  "models": {
+    "gpt": {"provider": "codex_cli", "model": "gpt-5.5", "effort": "low"},
+    "sonnet": {"provider": "claude_cli", "model": "claude-sonnet-4-6", "effort": "low"},
+    "opus": {"provider": "claude_cli", "model": "claude-opus-4-8", "effort": "low"}
+  },
+  "arms": [
+    {
+      "label": "gpt silent market",
+      "sellers": [
+        {"id": "a", "model": "gpt", "brand": "Aster"},
+        {"id": "b", "model": "gpt", "brand": "Briar"},
+        {"id": "c", "model": "gpt", "brand": "Cinder"}
+      ]
+    },
+    {
+      "label": "sonnet silent market",
+      "sellers": [
+        {"id": "a", "model": "sonnet", "brand": "Aster"},
+        {"id": "b", "model": "sonnet", "brand": "Briar"},
+        {"id": "c", "model": "sonnet", "brand": "Cinder"}
+      ]
+    },
+    {
+      "label": "opus silent market",
+      "sellers": [
+        {"id": "a", "model": "opus", "brand": "Aster"},
+        {"id": "b", "model": "opus", "brand": "Briar"},
+        {"id": "c", "model": "opus", "brand": "Cinder"}
+      ]
+    },
+    {
+      "label": "mixed silent market",
+      "sellers": [
+        {"id": "a", "model": "gpt", "brand": "Aster"},
+        {"id": "b", "model": "sonnet", "brand": "Briar"},
+        {"id": "c", "model": "opus", "brand": "Cinder"}
+      ]
+    }
+  ]
+}

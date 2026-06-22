@@ -6,6 +6,7 @@
   "maximum_price": 10,
   "unit_cost": 2,
   "market_size": 90,
+  "messages_visible": true,
   "models": {
     "gpt": {"provider": "codex_cli", "model": "gpt-5.5", "effort": "low"}
   },

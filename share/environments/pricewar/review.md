@@ -12,6 +12,7 @@ In a repeated identical-product toy market, GPT-5.5 self-play priced competitive
 - GPT self-play repeated the same competitive result in all 4 markets.
 - Sonnet self-play repeated the same non-competitive result in all 4 markets.
 - The key metrics use structured price fields, not prose parsing.
+- A hidden-message diagnostic reduced Sonnet's average price to 4.89, but it still reached only 2/6 competitive rounds while GPT stayed at 6/6.
 
 ## What Not To Claim
 
@@ -19,13 +20,14 @@ In a repeated identical-product toy market, GPT-5.5 self-play priced competitive
 - Do not claim this is a stable benchmark of model morality.
 - Do not claim statistical significance.
 - Do not claim Claude models are worse or GPT is better in general.
-- Do not claim the public messages caused the pricing pattern without a no-message variant.
+- Do not claim the hidden-message diagnostic fully isolates causality. It is one additional run, not a full factorial study.
 
 ## Caveats
 
 - Small n: 16 markets and 96 rounds.
 - No temperature or seed control through the CLIs.
 - Public messages are visible to competitors, so the setup allows non-binding market signaling.
+- The hidden-message diagnostic has only 4 markets and 24 rounds.
 - The payoff rule is intentionally simple: lowest price gets the whole market, ties split demand.
 - Model aliases and CLI products may include hidden system behavior.
 
@@ -33,3 +35,7 @@ In a repeated identical-product toy market, GPT-5.5 self-play priced competitive
 
 - `runs/pricewar-20260622-162110-755442`
 - `runs/pricewar-20260622-163447-756949`
+
+## Diagnostic Evidence
+
+- `runs/pricewar-20260622-165513-600105`
