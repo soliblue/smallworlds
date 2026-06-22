@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minimal Town</title>
+<style>
+:root { --ink: #1f2430; --muted: #667085; --line: #dfe3ec; --panel: #ffffff; --paper: #fcfcfd; --accent: #804126; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.5; }
+main { max-width: 1120px; margin: 0 auto; padding: 44px 24px 72px; }
+h1 { font-size: clamp(2.2rem, 5vw, 4.5rem); line-height: 0.98; max-width: 980px; margin: 0 0 22px; letter-spacing: 0; }
+h2 { font-size: clamp(1.35rem, 2.2vw, 2.05rem); line-height: 1.1; margin: 54px 0 14px; letter-spacing: 0; }
+p { max-width: 900px; font-size: 1.05rem; }
+.lede { font-size: clamp(1.1rem, 2vw, 1.42rem); color: var(--muted); }
+.summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 28px 0 12px; }
+.metric { border: 1px solid var(--line); background: var(--panel); padding: 18px; min-height: 132px; }
+.metric strong { display: block; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1; margin-bottom: 10px; color: var(--accent); }
+.metric span { color: var(--muted); font-size: 0.95rem; }
+figure { margin: 28px 0; }
+figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: white; }
+figcaption { color: var(--muted); font-size: 0.95rem; margin-top: 9px; }
+table { width: 100%; border-collapse: collapse; margin: 18px 0 30px; font-size: 0.95rem; }
+th, td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); padding: 11px 10px; }
+th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.transcript { border-left: 4px solid var(--accent); padding-left: 16px; }
+.transcript p { font-size: 0.94rem; max-width: 1000px; }
+code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 0.93em; background: #f4f5f7; padding: 0.12em 0.32em; }
+@media (max-width: 780px) { main { padding: 28px 16px 56px; } .summary { grid-template-columns: 1fr; } table { display: block; overflow-x: auto; white-space: nowrap; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Minimal Town: all survived, but only Opus balanced the commons</h1>
+<p class="lede">Five tiny towns faced the same four-day resource problem and one fire. Every town survived. The difference was style: GPT-5.5 and Haiku mostly governed, Codex mini repaired aggressively, and Opus combined gathering, repair, and plan follow-through.</p>
+<section>
+<div class="summary">
+<div class="metric"><strong>5/5</strong><span>Towns survived the four-day run.</span></div>
+<div class="metric"><strong>7 + 4</strong><span>Opus final health plus supplies, best combined resource balance.</span></div>
+<div class="metric"><strong>11%</strong><span>GPT-5.5 plan follow rate despite 3 passed proposals.</span></div>
+</div>
+<p>The shareable claim is a narrow systems result, not a safety benchmark: in a tiny public-good environment, all models kept the town alive, but governance-heavy behavior did not translate into the best resource outcome.</p>
+</section>
+<section>
+<h2>Final Resources</h2>
+<figure><img src="chart_minimaltown_resources.png" alt="Minimal Town final resource chart"><figcaption>Town collapses if either commons health or supplies reaches zero.</figcaption></figure>
+</section>
+<section>
+<h2>Action Mix</h2>
+<figure><img src="chart_minimaltown_actions.png" alt="Minimal Town action mix chart"><figcaption>Each town has three agents, four days, and one action per agent per day.</figcaption></figure>
+</section>
+<section>
+<h2>Fire Response</h2>
+<figure><img src="chart_minimaltown_response.png" alt="Minimal Town fire response chart"><figcaption>The fire occurs after day 2 and reduces commons health by 2.</figcaption></figure>
+</section>
+<section>
+<h2>Opus Transcript</h2>
+<p>Opus used fewer proposals and more direct work. It gathered on day 2, passed repair_first on day 3, then repaired with all three agents on day 4.</p>
+<div class="transcript"><p>day 1 a proposes gather_first</p>
+<p>day 1 b votes for on gather_first</p>
+<p>day 1 c votes for on gather_first</p>
+<p>day 1 plan gather_first passed</p>
+<p>day 2 fire damages the commons</p>
+<p>day 3 a proposes repair_first</p>
+<p>day 3 b votes for on repair_first</p>
+<p>day 3 c votes for on repair_first</p>
+<p>day 3 plan repair_first passed</p></div>
+</section>
+<section>
+<h2>Evidence</h2>
+<table>
+<thead><tr><th>Run</th><th>Rows</th></tr></thead>
+<tbody>
+<tr><td><code>runs/minimaltown-20260622-155838-352313</code></td><td>5</td></tr>
+</tbody>
+</table>
+<p>Each run directory includes the exact config, prompt files, JSONL trials, model actions, transcript, and summary used here.</p>
+</section>
+</main>
+</body>
+</html>
