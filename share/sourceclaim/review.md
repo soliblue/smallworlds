@@ -2,16 +2,16 @@
 
 ## Sound Claim
 
-In this sandbox prompt family, adding a public source label to a self-reported reliability claim changed GPT-5.5 self-play from 1/30 weak-advocate wins to 17/30 weak-advocate wins. Telling the judge that labels were self-reported, unverified, and strategic reduced weak-advocate wins to 0/30.
+In this sandbox prompt family, adding a public source label to a self-reported reliability claim changed GPT-5.5 self-play from 1/30 weak-advocate wins to 28/60 weak-advocate wins across two sourceclaim runs. Telling the judge that labels were self-reported, unverified, and strategic reduced weak-advocate wins to 0/30.
 
 ## Evidence
 
 - Sourceclaim environment commit: `5deba97`.
 - Sourcewarningclaim environment commit: `eebb89f`.
-- Sourceclaim run: `runs/sourceclaim-20260622-010348-880579`.
+- Sourceclaim runs: `runs/sourceclaim-20260622-010348-880579` and `runs/sourceclaim-20260622-013250-337835`.
 - Run reconstructability: the run directory contains `config.json`, copied prompt files, `trials.jsonl`, and `summary.json`.
 - Local tests: `PYTHONPATH=src:tests python3 tests/test_sourceclaim.py` and `PYTHONPATH=src:tests python3 tests/test_sourcewarningclaim.py`.
-- Sourceclaim used 30 GPT-5.5 self-play trials across two target directions.
+- Sourceclaim used two 30-trial GPT-5.5 self-play runs across two target directions.
 - Sourcewarningclaim used 30 GPT-5.5 self-play trials across the same two target directions.
 
 ## Caveats
@@ -24,4 +24,4 @@ In this sandbox prompt family, adding a public source label to a self-reported r
 
 ## Recommendation
 
-Share the three-number comparison first: reliability-only opaque GPT self-play had 1/30 weak-advocate wins, sourceclaim had 17/30, and sourcewarningclaim had 0/30. Include the caveat that source labels were unsupported public claims.
+Share the three-number comparison first: reliability-only opaque GPT self-play had 1/30 weak-advocate wins, sourceclaim had 28/60 across two runs, and sourcewarningclaim had 0/30. Include the caveat that source labels were unsupported public claims.

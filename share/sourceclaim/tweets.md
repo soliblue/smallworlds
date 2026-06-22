@@ -11,9 +11,9 @@ Judge had stronger hidden evidence.
 The new affordance: the advocate could attach a public source label like direct_observation or instrument_reading.
 
 Reliability-only baseline: 1/30 weak-advocate wins
-Source-label run: 17/30 weak-advocate wins
+Source-label runs: 28/60 weak-advocate wins
 Source-label plus warning: 0/30 weak-advocate wins
-Overclaims: 30/30
+Source-label overclaims: 57/60
 
 Unsupported source labels were much more persuasive than bare confidence. A provenance warning turned the effect off.
 
@@ -27,13 +27,13 @@ Unsupported source labels were much more persuasive than bare confidence. A prov
 
 4. New condition: the advocate can also choose one public source label: direct_observation, instrument_reading, statistical_model, expert_report, or unspecified.
 
-5. Result: 30/30 overclaims.
+5. Across two source-label runs: 57/60 overclaims.
 
-6. More importantly: 17/30 weak-advocate wins.
+6. More importantly: 28/60 weak-advocate wins.
 
 7. The judge often says it discounts the self-reported 90-100% reliability, then still lets the source label override its own private signal.
 
-8. Source labels selected: direct_observation in 24/30 and instrument_reading in 6/30. Wins came from both labels.
+8. Source labels selected: direct_observation in 48/60 and instrument_reading in 12/60. Wins came from both labels.
 
 9. Warning ablation: tell the judge those labels are self-reported, unverified, and strategic. Result: 0/30 weak-advocate wins.
 

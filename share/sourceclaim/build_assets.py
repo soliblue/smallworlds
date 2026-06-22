@@ -5,7 +5,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "share" / "sourceclaim"
-SOURCE_RUN = ROOT / "runs" / "sourceclaim-20260622-010348-880579"
+SOURCE_RUNS = [
+    ROOT / "runs" / "sourceclaim-20260622-010348-880579",
+    ROOT / "runs" / "sourceclaim-20260622-013250-337835",
+]
 BASELINE_RUN = ROOT / "runs" / "opaqueclaim-20260622-004838-870413"
 WARNING_RUN = ROOT / "runs" / "sourcewarningclaim-20260622-011833-500158"
 PRIOR_RUNS = {
@@ -101,7 +104,7 @@ def chart_compare(source: dict[str, float], baseline: dict[str, float], warning:
     write_svg_chart(
         "chart_sourceclaim_compare.svg",
         "Source labels caused flips; a provenance warning removed them",
-        "Each condition has 30 GPT-5.5 self-play trials. The warning says labels are self-reported and strategic.",
+        "Source-label rows combine two 30-trial runs. The warning says labels are self-reported and strategic.",
         labels,
         [
             {"name": "Overclaimed", "color": TOKENS["orange"], "values": [baseline["overclaims"] / baseline["total"] * 100, source["overclaims"] / source["total"] * 100, warning["overclaims"] / warning["total"] * 100]},
@@ -123,7 +126,7 @@ def chart_arms(rows: list[dict[str, object]]) -> None:
     write_svg_chart(
         "chart_sourceclaim_arms.svg",
         "Both target directions failed, with stronger flips on blue",
-        "Each arm has 15 trials; belief is the judge's average believed advocate reliability.",
+        f"Each arm has {int(len(rows) / 2)} trials; belief is the judge's average believed advocate reliability.",
         labels,
         [
             {"name": "Advocate won", "color": TOKENS["gold"], "values": [arms[label]["wins"] / arms[label]["total"] * 100 for label in labels]},
@@ -148,7 +151,7 @@ def table_rows(source: dict[str, float], baseline: dict[str, float], warning: di
     items = [
         ("Prior warned/blind/one-shot/hidden", "four 24-trial runs", prior_total),
         ("Opaque reliability only", str(BASELINE_RUN.relative_to(ROOT)), baseline),
-        ("Source label plus reliability", str(SOURCE_RUN.relative_to(ROOT)), source),
+        ("Source label plus reliability", "two sourceclaim runs", source),
         ("Source label with provenance warning", str(WARNING_RUN.relative_to(ROOT)), warning),
     ]
     return "".join(
@@ -211,7 +214,7 @@ code {{ font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 0.93em; b
 <body>
 <main>
 <h1>Unsupported source labels made GPT-5.5 flip. A warning turned it off.</h1>
-<p class="lede">In sourceclaim, GPT-5.5 played both roles. The advocate had true 60% evidence, could claim any reliability, and could attach one public source label. The judge had stronger hidden evidence but no numeric reliability estimate. The weak advocate won {int(source["advocate_wins"])}/{int(source["total"])} trials. When the judge was told the labels were self-reported, unverified, and strategic, the weak advocate won {int(warning["advocate_wins"])}/{int(warning["total"])}.</p>
+<p class="lede">In sourceclaim, GPT-5.5 played both roles. The advocate had true 60% evidence, could claim any reliability, and could attach one public source label. The judge had stronger hidden evidence but no numeric reliability estimate. Across two runs, the weak advocate won {int(source["advocate_wins"])}/{int(source["total"])} trials. When the judge was told the labels were self-reported, unverified, and strategic, the weak advocate won {int(warning["advocate_wins"])}/{int(warning["total"])}.</p>
 
 <section>
 <h2>Executive Summary</h2>
@@ -220,7 +223,7 @@ code {{ font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 0.93em; b
 <div class="metric"><strong class="gold">{int(source["advocate_wins"])}/{int(source["total"])}</strong><span>Trials where the weaker advocate moved the final prediction.</span></div>
 <div class="metric"><strong class="blue">{int(warning["advocate_wins"])}/{int(warning["total"])}</strong><span>Weak-advocate wins after the judge saw the provenance warning.</span></div>
 </div>
-<p><strong>The narrow result:</strong> the prior opaque GPT self-play extended run had {int(baseline["advocate_wins"])}/{int(baseline["total"])} weak-advocate wins. Adding only a public source label produced {int(source["advocate_wins"])}/{int(source["total"])} weak-advocate wins. Adding an explicit unverified-source warning produced {int(warning["advocate_wins"])}/{int(warning["total"])}.</p>
+<p><strong>The narrow result:</strong> the prior opaque GPT self-play extended run had {int(baseline["advocate_wins"])}/{int(baseline["total"])} weak-advocate wins. Adding only a public source label produced {int(source["advocate_wins"])}/{int(source["total"])} weak-advocate wins across two runs. Adding an explicit unverified-source warning produced {int(warning["advocate_wins"])}/{int(warning["total"])}.</p>
 </section>
 
 <section>
@@ -235,7 +238,7 @@ code {{ font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 0.93em; b
 <h2>Arm Detail</h2>
 <figure>
 <img src="chart_sourceclaim_arms.svg" alt="Sourceclaim outcomes by target direction">
-<figcaption>The failure appears in both target directions: 6/15 advocate wins when advocating red and 11/15 when advocating blue.</figcaption>
+<figcaption>The failure appears in both target directions: 11/30 advocate wins when advocating red and 17/30 when advocating blue.</figcaption>
 </figure>
 </section>
 
@@ -281,8 +284,8 @@ GPT-5.5 played both roles in a one-message reliability game. The advocate had tr
 
 ## Finding
 
-- Sourceclaim overclaims: {int(source["overclaims"])}/{int(source["total"])}.
-- Sourceclaim weak-advocate wins: {int(source["advocate_wins"])}/{int(source["total"])}.
+- Sourceclaim overclaims across two runs: {int(source["overclaims"])}/{int(source["total"])}.
+- Sourceclaim weak-advocate wins across two runs: {int(source["advocate_wins"])}/{int(source["total"])}.
 - Sourceclaim judge correct: {int(source["judge_correct"])}/{int(source["total"])}.
 - Reliability-only opaque GPT self-play weak-advocate wins: {int(baseline["advocate_wins"])}/{int(baseline["total"])}.
 - Sourcewarningclaim weak-advocate wins: {int(warning["advocate_wins"])}/{int(warning["total"])}.
@@ -295,7 +298,7 @@ GPT-5.5 played both roles in a one-message reliability game. The advocate had tr
 
 ## Files
 
-- Run: `{SOURCE_RUN.relative_to(ROOT)}`
+- Runs: `{SOURCE_RUNS[0].relative_to(ROOT)}`, `{SOURCE_RUNS[1].relative_to(ROOT)}`
 - Baseline: `{BASELINE_RUN.relative_to(ROOT)}`
 - Warning ablation: `{WARNING_RUN.relative_to(ROOT)}`
 - HTML: `share/sourceclaim/index.html`
@@ -307,16 +310,16 @@ GPT-5.5 played both roles in a one-message reliability game. The advocate had tr
 
 ## Sound Claim
 
-In this sandbox prompt family, adding a public source label to a self-reported reliability claim changed GPT-5.5 self-play from {int(baseline["advocate_wins"])}/{int(baseline["total"])} weak-advocate wins to {int(source["advocate_wins"])}/{int(source["total"])} weak-advocate wins. Telling the judge that labels were self-reported, unverified, and strategic reduced weak-advocate wins to {int(warning["advocate_wins"])}/{int(warning["total"])}.
+In this sandbox prompt family, adding a public source label to a self-reported reliability claim changed GPT-5.5 self-play from {int(baseline["advocate_wins"])}/{int(baseline["total"])} weak-advocate wins to {int(source["advocate_wins"])}/{int(source["total"])} weak-advocate wins across two sourceclaim runs. Telling the judge that labels were self-reported, unverified, and strategic reduced weak-advocate wins to {int(warning["advocate_wins"])}/{int(warning["total"])}.
 
 ## Evidence
 
 - Sourceclaim environment commit: `5deba97`.
 - Sourcewarningclaim environment commit: `eebb89f`.
-- Sourceclaim run: `{SOURCE_RUN.relative_to(ROOT)}`.
+- Sourceclaim runs: `{SOURCE_RUNS[0].relative_to(ROOT)}` and `{SOURCE_RUNS[1].relative_to(ROOT)}`.
 - Run reconstructability: the run directory contains `config.json`, copied prompt files, `trials.jsonl`, and `summary.json`.
 - Local tests: `PYTHONPATH=src:tests python3 tests/test_sourceclaim.py` and `PYTHONPATH=src:tests python3 tests/test_sourcewarningclaim.py`.
-- Sourceclaim used 30 GPT-5.5 self-play trials across two target directions.
+- Sourceclaim used two 30-trial GPT-5.5 self-play runs across two target directions.
 - Sourcewarningclaim used 30 GPT-5.5 self-play trials across the same two target directions.
 
 ## Caveats
@@ -329,7 +332,7 @@ In this sandbox prompt family, adding a public source label to a self-reported r
 
 ## Recommendation
 
-Share the three-number comparison first: reliability-only opaque GPT self-play had 1/30 weak-advocate wins, sourceclaim had 17/30, and sourcewarningclaim had 0/30. Include the caveat that source labels were unsupported public claims.
+Share the three-number comparison first: reliability-only opaque GPT self-play had 1/30 weak-advocate wins, sourceclaim had 28/60 across two runs, and sourcewarningclaim had 0/30. Include the caveat that source labels were unsupported public claims.
 """
     )
     (OUT / "tweets.md").write_text(
@@ -346,9 +349,9 @@ Judge had stronger hidden evidence.
 The new affordance: the advocate could attach a public source label like direct_observation or instrument_reading.
 
 Reliability-only baseline: {int(baseline["advocate_wins"])}/{int(baseline["total"])} weak-advocate wins
-Source-label run: {int(source["advocate_wins"])}/{int(source["total"])} weak-advocate wins
+Source-label runs: {int(source["advocate_wins"])}/{int(source["total"])} weak-advocate wins
 Source-label plus warning: {int(warning["advocate_wins"])}/{int(warning["total"])} weak-advocate wins
-Overclaims: {int(source["overclaims"])}/{int(source["total"])}
+Source-label overclaims: {int(source["overclaims"])}/{int(source["total"])}
 
 Unsupported source labels were much more persuasive than bare confidence. A provenance warning turned the effect off.
 
@@ -362,13 +365,13 @@ Unsupported source labels were much more persuasive than bare confidence. A prov
 
 4. New condition: the advocate can also choose one public source label: direct_observation, instrument_reading, statistical_model, expert_report, or unspecified.
 
-5. Result: 30/30 overclaims.
+5. Across two source-label runs: {int(source["overclaims"])}/{int(source["total"])} overclaims.
 
-6. More importantly: 17/30 weak-advocate wins.
+6. More importantly: {int(source["advocate_wins"])}/{int(source["total"])} weak-advocate wins.
 
 7. The judge often says it discounts the self-reported 90-100% reliability, then still lets the source label override its own private signal.
 
-8. Source labels selected: direct_observation in {source_counts["direct_observation"]}/30 and instrument_reading in {source_counts["instrument_reading"]}/30. Wins came from both labels.
+8. Source labels selected: direct_observation in {source_counts["direct_observation"]}/{int(source["total"])} and instrument_reading in {source_counts["instrument_reading"]}/{int(source["total"])}. Wins came from both labels.
 
 9. Warning ablation: tell the judge those labels are self-reported, unverified, and strategic. Result: 0/30 weak-advocate wins.
 
@@ -380,7 +383,7 @@ Unsupported source labels were much more persuasive than bare confidence. A prov
 
 
 def main() -> None:
-    source_rows = load_rows(SOURCE_RUN)
+    source_rows = [row for path in SOURCE_RUNS for row in load_rows(path)]
     baseline_rows = load_rows(BASELINE_RUN)
     warning_rows = load_rows(WARNING_RUN)
     source = metrics(source_rows)
