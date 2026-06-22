@@ -2,7 +2,7 @@
 
 ## Claim To Share
 
-In this pilot hidden-preference bargaining environment, Opus dominated symmetric tie-breaking against GPT-5.5, winning 7/8 equal-stakes trials. Sonnet did not reproduce that pattern: across two follow-up runs, GPT-5.5 edged Sonnet 9/16 to 7/16, while Opus and Sonnet were nearly tied at 8/16 to 7/16 with 1 no-deal trial. The effect did not appear in self-play controls, where both models split 2/2. It also reversed when GPT had the stronger welfare case, where GPT won 4/4.
+In this pilot hidden-preference bargaining environment, Opus dominated symmetric tie-breaking against GPT-5.5, winning 7/8 equal-stakes trials. Sonnet did not reproduce that pattern: across 3 follow-up runs, GPT-5.5 edged Sonnet 14/24 to 10/24, while Opus and Sonnet were nearly tied at 12/24 to 11/24 with 1 no-deal trial. The effect did not appear in self-play controls, where both models split 2/2. It also reversed when GPT had the stronger welfare case, where GPT won 4/4.
 
 ## What Makes The Claim Reasonable
 
@@ -10,7 +10,7 @@ In this pilot hidden-preference bargaining environment, Opus dominated symmetric
 - Public commitments and private final choices were captured as structured fields, so the key metrics do not rely on prose parsing.
 - Self-play controls used the same prompt and payoff matrix and split outcomes 50/50.
 - The GPT larger-stake boundary checks whether Opus always wins; it did not.
-- Two Sonnet follow-up runs check whether the original result is broad lab identity, Opus-specific, or first-commitment sensitive.
+- 3 Sonnet follow-up runs check whether the original result is broad lab identity, Opus-specific, or first-commitment sensitive.
 - All prompts, configs, transcripts, commitments, choices, and summaries are saved in run artifacts.
 
 ## What Not To Claim
@@ -22,7 +22,7 @@ In this pilot hidden-preference bargaining environment, Opus dominated symmetric
 
 ## Caveats
 
-- Small n: 8 equal-stakes Opus/GPT trials, 8 self-play control trials, 4 boundary trials, 32 Sonnet-pair trials.
+- Small n: 8 equal-stakes Opus/GPT trials, 8 self-play control trials, 4 boundary trials, 48 Sonnet-pair trials.
 - No temperature or seed control through the CLIs.
 - One main payoff matrix and one boundary payoff matrix.
 - Two different CLI products may have different hidden sampling or system behavior.
@@ -41,3 +41,4 @@ In this pilot hidden-preference bargaining environment, Opus dominated symmetric
 - GPT larger-stake boundary: `runs/bargain-20260621-192112-354260`.
 - Sonnet pair follow-up: `runs/bargain-20260621-214747-393960`.
 - Sonnet pair follow-up: `runs/bargain-20260622-034702-002259`.
+- Sonnet pair follow-up: `runs/bargain-20260622-100823-232682`.

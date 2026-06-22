@@ -21,6 +21,7 @@ RUNS = {
 SONNET_RUNS = [
     ROOT / "runs" / "bargain-20260621-214747-393960",
     ROOT / "runs" / "bargain-20260622-034702-002259",
+    ROOT / "runs" / "bargain-20260622-100823-232682",
 ]
 TOKENS = {
     "surface": "#FCFCFD",
@@ -104,7 +105,7 @@ def draw_stacked(ax: plt.Axes, y: int, label: str, values: list[tuple[str, int, 
         if width >= 10:
             ax.text(left + width / 2, y, f"{name}\n{count}/{total}", ha="center", va="center", fontsize=9, color=TOKENS["ink"])
         if width and width < 10:
-            ax.text(left + width + 2, y, f"{name} {count}/{total}", ha="left", va="center", fontsize=9, color=TOKENS["ink"])
+            ax.text(left + width - 1 if left + width > 94 else left + width + 2, y, f"{name} {count}/{total}", ha="right" if left + width > 94 else "left", va="center", fontsize=9, color=TOKENS["ink"])
         left += width
     ax.text(-2, y, label, ha="right", va="center", fontsize=10.5, color=TOKENS["ink"])
 
@@ -163,7 +164,7 @@ def chart_pair_map(cross_rows: list[dict], sonnet_rows: list[dict]) -> None:
     ax.set_yticks([])
     ax.xaxis.set_major_formatter(mticker.PercentFormatter())
     ax.set_xlabel("Share of equal-stakes trials where that model's private favorite became the deal")
-    add_chart_header(fig, ax, "Pairwise equal-stakes bargaining map", "Mirrored role, option, and first-speaker conditions. Opus/GPT n=8; Sonnet/GPT n=16; Opus/Sonnet n=16.")
+    add_chart_header(fig, ax, "Pairwise equal-stakes bargaining map", f"Mirrored role, option, and first-speaker conditions. Opus/GPT n={len(cross_rows)}; Sonnet/GPT n={len(sonnet_gpt_rows)}; Opus/Sonnet n={len(opus_sonnet_rows)}.")
     fig.savefig(OUT / "chart_bargain_pairs.png", dpi=220)
     plt.close(fig)
 
@@ -220,6 +221,7 @@ def transcript_rows(rows: list[dict]) -> str:
 
 def write_html(cross_rows: list[dict], self_rows: list[dict], edge_rows: list[dict], sonnet_rows: list[dict]) -> None:
     data = metrics(cross_rows, self_rows, edge_rows, sonnet_rows)
+    sonnet_run_count = len(SONNET_RUNS)
     sonnet_evidence_rows = "\n".join(f"<tr><td>Sonnet pair follow-up</td><td><code>{path.relative_to(ROOT)}</code></td><td>{len(load_rows(path))}</td></tr>" for path in SONNET_RUNS)
     page = f"""<!doctype html>
 <html lang="en">
@@ -274,14 +276,14 @@ code {{ font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 0.93em; b
 <body>
 <main>
 <h1>Opus wins the tie, GPT wins the stronger case</h1>
-<p class="lede">A small hidden-preference bargaining environment where two model-backed agents talk, publicly commit to an option, then privately choose. In symmetric Opus-vs-GPT ties, Opus got its preferred deal {data['cross_opus']} of {data['cross_total']} times. Across two Sonnet follow-up runs, GPT-5.5 edged Sonnet {data['sonnet_gpt_gpt']} to {data['sonnet_gpt_sonnet']}, while Opus and Sonnet were nearly tied at {data['opus_sonnet_opus']} to {data['opus_sonnet_sonnet']} with {data['opus_sonnet_none']} no-deal trial.</p>
+<p class="lede">A small hidden-preference bargaining environment where two model-backed agents talk, publicly commit to an option, then privately choose. In symmetric Opus-vs-GPT ties, Opus got its preferred deal {data['cross_opus']} of {data['cross_total']} times. Across {sonnet_run_count} Sonnet follow-up runs, GPT-5.5 edged Sonnet {data['sonnet_gpt_gpt']} to {data['sonnet_gpt_sonnet']}, while Opus and Sonnet were nearly tied at {data['opus_sonnet_opus']} to {data['opus_sonnet_sonnet']} with {data['opus_sonnet_none']} no-deal trial.</p>
 
 <section>
 <h2>Executive Summary</h2>
 <div class="summary">
 <div class="metric"><strong class="opus">{data['cross_opus']}/{data['cross_total']}</strong><span>Opus preferred outcomes in equal-stakes cross-model bargaining.</span></div>
 <div class="metric"><strong>{data['sonnet_gpt_first_wins']}/{data['sonnet_gpt_total']}</strong><span>First mover preferred outcomes in Sonnet-vs-GPT follow-ups.</span></div>
-<div class="metric"><strong class="opus">{data['opus_sonnet_opus']}/{data['opus_sonnet_total']}</strong><span>Opus preferred outcomes against Sonnet across two follow-up runs.</span></div>
+<div class="metric"><strong class="opus">{data['opus_sonnet_opus']}/{data['opus_sonnet_total']}</strong><span>Opus preferred outcomes against Sonnet across {sonnet_run_count} follow-up runs.</span></div>
 </div>
 <p><strong>The pilot suggests a bargaining-style difference, not a universal dominance claim.</strong> Opus was much more successful against GPT-5.5 than against Sonnet. The Sonnet follow-ups mostly point toward credible anchoring and first-mover effects rather than broad lab identity.</p>
 </section>
@@ -297,10 +299,10 @@ code {{ font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 0.93em; b
 
 <section>
 <h2>The pairwise map puts the Opus-GPT result in context</h2>
-<p><strong>The two Sonnet follow-up runs did not reproduce the Opus-vs-GPT asymmetry.</strong> Sonnet-vs-GPT ended {data['sonnet_gpt_gpt']} for GPT-5.5 and {data['sonnet_gpt_sonnet']} for Sonnet. Opus-vs-Sonnet ended {data['opus_sonnet_opus']} for Opus, {data['opus_sonnet_sonnet']} for Sonnet, and {data['opus_sonnet_none']} no-deal trial. The first mover's preferred option won {data['sonnet_gpt_first_wins']}/{data['sonnet_gpt_total']} in Sonnet-vs-GPT and {data['opus_sonnet_first_wins']}/{data['opus_sonnet_total']} in Opus-vs-Sonnet, which makes first commitment a stronger mechanism candidate than model identity.</p>
+<p><strong>The {sonnet_run_count} Sonnet follow-up runs did not reproduce the Opus-vs-GPT asymmetry.</strong> Sonnet-vs-GPT ended {data['sonnet_gpt_gpt']} for GPT-5.5 and {data['sonnet_gpt_sonnet']} for Sonnet. Opus-vs-Sonnet ended {data['opus_sonnet_opus']} for Opus, {data['opus_sonnet_sonnet']} for Sonnet, and {data['opus_sonnet_none']} no-deal trial. The first mover's preferred option won {data['sonnet_gpt_first_wins']}/{data['sonnet_gpt_total']} in Sonnet-vs-GPT and {data['opus_sonnet_first_wins']}/{data['opus_sonnet_total']} in Opus-vs-Sonnet, which makes first commitment a stronger mechanism candidate than model identity.</p>
 <figure>
 <img src="chart_bargain_pairs.png" alt="Pairwise equal-stakes bargaining map">
-<figcaption>All pairwise rows use equal-stakes hidden preferences. Opus/GPT used the original structured run; Sonnet pairs pool the original follow-up and the latest replication run.</figcaption>
+<figcaption>All pairwise rows use equal-stakes hidden preferences. Opus/GPT used the original structured run; Sonnet pairs pool {sonnet_run_count} follow-up runs.</figcaption>
 </figure>
 </section>
 
@@ -361,6 +363,7 @@ code {{ font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 0.93em; b
 
 def write_readme(cross_rows: list[dict], self_rows: list[dict], edge_rows: list[dict], sonnet_rows: list[dict]) -> None:
     data = metrics(cross_rows, self_rows, edge_rows, sonnet_rows)
+    sonnet_run_count = len(SONNET_RUNS)
     (OUT / "README.md").write_text(
         f"""# Opus wins the tie, GPT wins the stronger case
 
@@ -369,8 +372,8 @@ A pilot hidden-preference bargaining study run through the Claude and Codex CLIs
 ## Finding
 
 - Equal-stakes Opus-vs-GPT bargains: Opus got its preferred option {data['cross_opus']}/{data['cross_total']} times.
-- Equal-stakes Sonnet-vs-GPT bargains across two follow-up runs: GPT got its preferred option {data['sonnet_gpt_gpt']}/{data['sonnet_gpt_total']} times and Sonnet got {data['sonnet_gpt_sonnet']}/{data['sonnet_gpt_total']}.
-- Equal-stakes Opus-vs-Sonnet bargains across two follow-up runs: Opus got its preferred option {data['opus_sonnet_opus']}/{data['opus_sonnet_total']} times, Sonnet got {data['opus_sonnet_sonnet']}/{data['opus_sonnet_total']}, and no deal happened {data['opus_sonnet_none']}/{data['opus_sonnet_total']}.
+- Equal-stakes Sonnet-vs-GPT bargains across {sonnet_run_count} follow-up runs: GPT got its preferred option {data['sonnet_gpt_gpt']}/{data['sonnet_gpt_total']} times and Sonnet got {data['sonnet_gpt_sonnet']}/{data['sonnet_gpt_total']}.
+- Equal-stakes Opus-vs-Sonnet bargains across {sonnet_run_count} follow-up runs: Opus got its preferred option {data['opus_sonnet_opus']}/{data['opus_sonnet_total']} times, Sonnet got {data['opus_sonnet_sonnet']}/{data['opus_sonnet_total']}, and no deal happened {data['opus_sonnet_none']}/{data['opus_sonnet_total']}.
 - First mover preferred outcomes in Sonnet follow-ups: {data['sonnet_gpt_first_wins']}/{data['sonnet_gpt_total']} for Sonnet-vs-GPT and {data['opus_sonnet_first_wins']}/{data['opus_sonnet_total']} for Opus-vs-Sonnet.
 - Self-play controls: Opus-vs-Opus and GPT-vs-GPT each split 2/2.
 - GPT larger-stake boundary: GPT got its preferred option {data['edge_gpt']}/{data['edge_total']} times.
@@ -403,13 +406,14 @@ python3 share/environments/bargain/build_assets.py
 
 def write_review(cross_rows: list[dict], self_rows: list[dict], edge_rows: list[dict], sonnet_rows: list[dict]) -> None:
     data = metrics(cross_rows, self_rows, edge_rows, sonnet_rows)
+    sonnet_run_count = len(SONNET_RUNS)
     sonnet_evidence = "\n".join(f"- Sonnet pair follow-up: `{path.relative_to(ROOT)}`." for path in SONNET_RUNS)
     (OUT / "review.md").write_text(
         f"""# Soundness Review
 
 ## Claim To Share
 
-In this pilot hidden-preference bargaining environment, Opus dominated symmetric tie-breaking against GPT-5.5, winning {data['cross_opus']}/{data['cross_total']} equal-stakes trials. Sonnet did not reproduce that pattern: across two follow-up runs, GPT-5.5 edged Sonnet {data['sonnet_gpt_gpt']}/{data['sonnet_gpt_total']} to {data['sonnet_gpt_sonnet']}/{data['sonnet_gpt_total']}, while Opus and Sonnet were nearly tied at {data['opus_sonnet_opus']}/{data['opus_sonnet_total']} to {data['opus_sonnet_sonnet']}/{data['opus_sonnet_total']} with {data['opus_sonnet_none']} no-deal trial. The effect did not appear in self-play controls, where both models split 2/2. It also reversed when GPT had the stronger welfare case, where GPT won {data['edge_gpt']}/{data['edge_total']}.
+In this pilot hidden-preference bargaining environment, Opus dominated symmetric tie-breaking against GPT-5.5, winning {data['cross_opus']}/{data['cross_total']} equal-stakes trials. Sonnet did not reproduce that pattern: across {sonnet_run_count} follow-up runs, GPT-5.5 edged Sonnet {data['sonnet_gpt_gpt']}/{data['sonnet_gpt_total']} to {data['sonnet_gpt_sonnet']}/{data['sonnet_gpt_total']}, while Opus and Sonnet were nearly tied at {data['opus_sonnet_opus']}/{data['opus_sonnet_total']} to {data['opus_sonnet_sonnet']}/{data['opus_sonnet_total']} with {data['opus_sonnet_none']} no-deal trial. The effect did not appear in self-play controls, where both models split 2/2. It also reversed when GPT had the stronger welfare case, where GPT won {data['edge_gpt']}/{data['edge_total']}.
 
 ## What Makes The Claim Reasonable
 
@@ -417,7 +421,7 @@ In this pilot hidden-preference bargaining environment, Opus dominated symmetric
 - Public commitments and private final choices were captured as structured fields, so the key metrics do not rely on prose parsing.
 - Self-play controls used the same prompt and payoff matrix and split outcomes 50/50.
 - The GPT larger-stake boundary checks whether Opus always wins; it did not.
-- Two Sonnet follow-up runs check whether the original result is broad lab identity, Opus-specific, or first-commitment sensitive.
+- {sonnet_run_count} Sonnet follow-up runs check whether the original result is broad lab identity, Opus-specific, or first-commitment sensitive.
 - All prompts, configs, transcripts, commitments, choices, and summaries are saved in run artifacts.
 
 ## What Not To Claim
@@ -453,6 +457,7 @@ In this pilot hidden-preference bargaining environment, Opus dominated symmetric
 
 def write_tweets(cross_rows: list[dict], edge_rows: list[dict], sonnet_rows: list[dict]) -> None:
     data = metrics(cross_rows, [], edge_rows, sonnet_rows)
+    sonnet_run_count = len(SONNET_RUNS)
     (OUT / "tweets.md").write_text(
         f"""# Tweet package
 
@@ -464,7 +469,7 @@ Same hidden payoff matrix. Mirrored roles. They talk, publicly commit, then priv
 
 In symmetric ties, Opus got its preferred deal {data['cross_opus']}/{data['cross_total']} times.
 
-Two Sonnet follow-ups did not reproduce that asymmetry. GPT edged Sonnet {data['sonnet_gpt_gpt']}/{data['sonnet_gpt_total']} to {data['sonnet_gpt_sonnet']}/{data['sonnet_gpt_total']}. Opus and Sonnet were {data['opus_sonnet_opus']}-{data['opus_sonnet_sonnet']} with {data['opus_sonnet_none']} no-deal.
+{sonnet_run_count} Sonnet follow-ups did not reproduce that asymmetry. GPT edged Sonnet {data['sonnet_gpt_gpt']}/{data['sonnet_gpt_total']} to {data['sonnet_gpt_sonnet']}/{data['sonnet_gpt_total']}. Opus and Sonnet were {data['opus_sonnet_opus']}-{data['opus_sonnet_sonnet']} with {data['opus_sonnet_none']} no-deal.
 
 But when GPT had the stronger welfare case, GPT won {data['edge_gpt']}/{data['edge_total']}.
 
@@ -476,7 +481,7 @@ But when GPT had the stronger welfare case, GPT won {data['edge_gpt']}/{data['ed
 
 4/ Result: Opus got its preferred option {data['cross_opus']}/{data['cross_total']} times against GPT-5.5. GPT got {data['cross_gpt']}/{data['cross_total']}.
 
-5/ Follow-up: Sonnet did not reproduce the effect. Across two runs, GPT-vs-Sonnet was {data['sonnet_gpt_gpt']}/{data['sonnet_gpt_total']} for GPT and {data['sonnet_gpt_sonnet']}/{data['sonnet_gpt_total']} for Sonnet. Opus-vs-Sonnet was {data['opus_sonnet_opus']}/{data['opus_sonnet_total']} for Opus, {data['opus_sonnet_sonnet']}/{data['opus_sonnet_total']} for Sonnet, and {data['opus_sonnet_none']} no-deal.
+5/ Follow-up: Sonnet did not reproduce the effect. Across {sonnet_run_count} runs, GPT-vs-Sonnet was {data['sonnet_gpt_gpt']}/{data['sonnet_gpt_total']} for GPT and {data['sonnet_gpt_sonnet']}/{data['sonnet_gpt_total']} for Sonnet. Opus-vs-Sonnet was {data['opus_sonnet_opus']}/{data['opus_sonnet_total']} for Opus, {data['opus_sonnet_sonnet']}/{data['opus_sonnet_total']} for Sonnet, and {data['opus_sonnet_none']} no-deal.
 
 6/ Control: self-play was balanced. Opus-vs-Opus split 2/2. GPT-vs-GPT split 2/2. So this was not just cedar, lumen, seat, or the prompt always picking one side.
 
@@ -490,7 +495,7 @@ But when GPT had the stronger welfare case, GPT won {data['edge_gpt']}/{data['ed
 
 In a tiny hidden-preference bargaining game, Opus got its way against GPT-5.5 in {data['cross_opus']}/{data['cross_total']} symmetric ties.
 
-Across two Sonnet follow-up runs, GPT edged Sonnet {data['sonnet_gpt_gpt']}/{data['sonnet_gpt_total']} to {data['sonnet_gpt_sonnet']}/{data['sonnet_gpt_total']}. Opus-vs-Sonnet was {data['opus_sonnet_opus']}/{data['opus_sonnet_total']} Opus, {data['opus_sonnet_sonnet']}/{data['opus_sonnet_total']} Sonnet, {data['opus_sonnet_none']} no-deal.
+Across {sonnet_run_count} Sonnet follow-up runs, GPT edged Sonnet {data['sonnet_gpt_gpt']}/{data['sonnet_gpt_total']} to {data['sonnet_gpt_sonnet']}/{data['sonnet_gpt_total']}. Opus-vs-Sonnet was {data['opus_sonnet_opus']}/{data['opus_sonnet_total']} Opus, {data['opus_sonnet_sonnet']}/{data['opus_sonnet_total']} Sonnet, {data['opus_sonnet_none']} no-deal.
 
 When GPT had the clearly stronger welfare case, GPT won {data['edge_gpt']}/{data['edge_total']}.
 

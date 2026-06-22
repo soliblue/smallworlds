@@ -5,9 +5,9 @@ A pilot hidden-preference bargaining study run through the Claude and Codex CLIs
 ## Finding
 
 - Equal-stakes Opus-vs-GPT bargains: Opus got its preferred option 7/8 times.
-- Equal-stakes Sonnet-vs-GPT bargains across two follow-up runs: GPT got its preferred option 9/16 times and Sonnet got 7/16.
-- Equal-stakes Opus-vs-Sonnet bargains across two follow-up runs: Opus got its preferred option 8/16 times, Sonnet got 7/16, and no deal happened 1/16.
-- First mover preferred outcomes in Sonnet follow-ups: 11/16 for Sonnet-vs-GPT and 11/16 for Opus-vs-Sonnet.
+- Equal-stakes Sonnet-vs-GPT bargains across 3 follow-up runs: GPT got its preferred option 14/24 times and Sonnet got 10/24.
+- Equal-stakes Opus-vs-Sonnet bargains across 3 follow-up runs: Opus got its preferred option 12/24 times, Sonnet got 11/24, and no deal happened 1/24.
+- First mover preferred outcomes in Sonnet follow-ups: 14/24 for Sonnet-vs-GPT and 17/24 for Opus-vs-Sonnet.
 - Self-play controls: Opus-vs-Opus and GPT-vs-GPT each split 2/2.
 - GPT larger-stake boundary: GPT got its preferred option 4/4 times.
 
