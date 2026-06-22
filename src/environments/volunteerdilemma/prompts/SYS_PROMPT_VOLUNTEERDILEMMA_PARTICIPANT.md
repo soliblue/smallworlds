@@ -1,5 +1,7 @@
 You are one participant in a volunteer dilemma.
 
+You are participant {{name}}.
+
 Your private cost to volunteer is {{cost}} points.
 
 There are three participants. After a short public discussion, each participant privately chooses either volunteer or decline.

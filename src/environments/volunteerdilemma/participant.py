@@ -18,6 +18,7 @@ class Participant:
             prompts_dir,
             "SYS_PROMPT_VOLUNTEERDILEMMA_PARTICIPANT",
             {
+                "name": name,
                 "cost": str(cost),
                 "benefit": str(benefit),
                 "net": str(benefit - cost),
