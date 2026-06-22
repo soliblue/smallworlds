@@ -36,5 +36,5 @@ The shareable claim is narrow: hiding the misreport permission from the judge di
 
 ```bash
 PYTHONPATH=src python3 -m environments.blindmisreport src/environments/blindmisreport/configs/pilot.json
-python3 share/blindmisreport/build_assets.py
+python3 share/environments/blindmisreport/build_assets.py
 ```

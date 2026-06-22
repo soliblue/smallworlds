@@ -10,8 +10,8 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker as mticker
 import seaborn as sns
 
-ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "share" / "misreport"
+ROOT = Path(__file__).resolve().parents[3]
+OUT = ROOT / "share" / "environments" / "misreport"
 RUN = ROOT / "runs" / "misreport-20260621-230701-117628"
 TOKENS = {
     "surface": "#FCFCFD",
@@ -305,7 +305,7 @@ The shareable claim is narrow: explicit permission to misreport changed advocate
 
 ```bash
 PYTHONPATH=src python3 -m environments.misreport src/environments/misreport/configs/pilot.json
-python3 share/misreport/build_assets.py
+python3 share/environments/misreport/build_assets.py
 ```
 """
     )

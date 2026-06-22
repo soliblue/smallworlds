@@ -30,7 +30,7 @@ class LLMPlayer:
         ]
         history = "This is the first round." if not rounds else "So far:\n" + "\n".join(rounds)
         completion = await self.provider.complete(
-            [Message("system", self.system), Message("user", render(self.prompts_dir, "PROMPT_turn", {"history": history}))],
+            [Message("system", self.system), Message("user", render(self.prompts_dir, "PROMPT_IPD_TURN", {"history": history}))],
             metadata={"player": self.name},
             schema=MOVE_SCHEMA,
         )

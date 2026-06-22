@@ -2,7 +2,10 @@
 name = "simulations"
 version = "0.0.0"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "matplotlib",
+    "seaborn",
+]
 
 [build-system]
 requires = ["setuptools"]

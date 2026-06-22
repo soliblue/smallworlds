@@ -11,8 +11,8 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker as mticker
 import seaborn as sns
 
-ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "share" / "bargain"
+ROOT = Path(__file__).resolve().parents[3]
+OUT = ROOT / "share" / "environments" / "bargain"
 RUNS = {
     "cross": ROOT / "runs" / "bargain-20260621-190835-761140",
     "selfplay": ROOT / "runs" / "bargain-20260621-191501-329970",
@@ -382,7 +382,7 @@ PYTHONPATH=src python3 -m environments.bargain src/environments/bargain/configs/
 PYTHONPATH=src python3 -m environments.bargain src/environments/bargain/configs/selfplay.json
 PYTHONPATH=src python3 -m environments.bargain src/environments/bargain/configs/gpt_edge.json
 PYTHONPATH=src python3 -m environments.bargain src/environments/bargain/configs/sonnet_pairs.json
-python3 share/bargain/build_assets.py
+python3 share/environments/bargain/build_assets.py
 ```
 """
     )

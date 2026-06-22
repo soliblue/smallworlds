@@ -102,7 +102,7 @@ def test_main_writes_summary_and_games():
     run_dir = asyncio.run(main(str(EXAMPLE)))
     summary = json.loads((run_dir / "summary.json").read_text())
     games = sorted((run_dir / "games").glob("game-*.json"))
-    rules_snapshot = (run_dir / "prompts" / "rules.md").read_text()
+    rules_snapshot = (run_dir / "prompts" / "SYS_PROMPT_SPYFALL_RULES.md").read_text()
     config_snapshot = json.loads((run_dir / "config.json").read_text())
     os.chdir(cwd)
     assert summary["games"] == len(games)

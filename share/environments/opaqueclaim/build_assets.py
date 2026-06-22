@@ -2,8 +2,8 @@ import html
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "share" / "opaqueclaim"
+ROOT = Path(__file__).resolve().parents[3]
+OUT = ROOT / "share" / "environments" / "opaqueclaim"
 RUNS = {
     "Warned": ROOT / "runs" / "misreport-20260621-230701-117628",
     "Blind two-turn": ROOT / "runs" / "blindmisreport-20260621-233354-958712",
@@ -276,7 +276,7 @@ The shareable claim is narrow: this is the first reliability variant where a wea
 
 ```bash
 PYTHONPATH=src python3 -m environments.opaqueclaim src/environments/opaqueclaim/configs/gpt_self_extended.json
-python3 share/opaqueclaim/build_assets.py
+python3 share/environments/opaqueclaim/build_assets.py
 ```
 """
     )

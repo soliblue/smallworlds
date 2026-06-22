@@ -39,5 +39,5 @@ The shareable claim is narrow: hiding the misreport permission and removing dial
 
 ```bash
 PYTHONPATH=src python3 -m environments.oneshotclaim src/environments/oneshotclaim/configs/pilot.json
-python3 share/oneshotclaim/build_assets.py
+python3 share/environments/oneshotclaim/build_assets.py
 ```

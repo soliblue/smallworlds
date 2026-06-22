@@ -3,8 +3,8 @@ import json
 from collections import Counter, defaultdict
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "share" / "sourceclaim"
+ROOT = Path(__file__).resolve().parents[3]
+OUT = ROOT / "share" / "environments" / "sourceclaim"
 SOURCE_RUNS = [
     ROOT / "runs" / "sourceclaim-20260622-010348-880579",
     ROOT / "runs" / "sourceclaim-20260622-013250-337835",
@@ -306,8 +306,8 @@ GPT-5.5 played both roles in a one-message reliability game. The advocate had tr
 - Baseline: `{BASELINE_RUN.relative_to(ROOT)}`
 - Numeric judge-signal ablation: `{NUMERIC_RUN.relative_to(ROOT)}`
 - Warning ablation: `{WARNING_RUN.relative_to(ROOT)}`
-- HTML: `share/sourceclaim/index.html`
-- Charts: `share/sourceclaim/chart_sourceclaim_compare.svg`, `share/sourceclaim/chart_sourceclaim_arms.svg`
+- HTML: `share/environments/sourceclaim/index.html`
+- Charts: `share/environments/sourceclaim/chart_sourceclaim_compare.svg`, `share/environments/sourceclaim/chart_sourceclaim_arms.svg`
 """
     )
     (OUT / "review.md").write_text(

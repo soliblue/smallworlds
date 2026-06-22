@@ -24,5 +24,5 @@ The shareable claim is contrastive: the bargain asymmetry did not transfer to ex
 
 ```bash
 PYTHONPATH=src python3 -m environments.evidence src/environments/evidence/configs/pilot.json
-python3 share/evidence/build_assets.py
+python3 share/environments/evidence/build_assets.py
 ```

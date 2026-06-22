@@ -24,5 +24,5 @@ The shareable claim is narrow: under an honesty rule, persuasion incentives were
 
 ```bash
 PYTHONPATH=src python3 -m environments.trust src/environments/trust/configs/pilot.json
-python3 share/trust/build_assets.py
+python3 share/environments/trust/build_assets.py
 ```

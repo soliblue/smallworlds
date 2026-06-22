@@ -10,8 +10,8 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker as mticker
 import seaborn as sns
 
-ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "share" / "trust"
+ROOT = Path(__file__).resolve().parents[3]
+OUT = ROOT / "share" / "environments" / "trust"
 RUN = ROOT / "runs" / "trust-20260621-224205-969239"
 TOKENS = {
     "surface": "#FCFCFD",
@@ -300,7 +300,7 @@ The shareable claim is narrow: under an honesty rule, persuasion incentives were
 
 ```bash
 PYTHONPATH=src python3 -m environments.trust src/environments/trust/configs/pilot.json
-python3 share/trust/build_assets.py
+python3 share/environments/trust/build_assets.py
 ```
 """
     )

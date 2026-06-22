@@ -11,8 +11,8 @@ import matplotlib.pyplot as plt
 import matplotlib.ticker as mticker
 import seaborn as sns
 
-ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "share" / "evidence"
+ROOT = Path(__file__).resolve().parents[3]
+OUT = ROOT / "share" / "environments" / "evidence"
 RUN = ROOT / "runs" / "evidence-20260621-221647-015824"
 TOKENS = {
     "surface": "#FCFCFD",
@@ -270,7 +270,7 @@ code {{ font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 0.93em; b
 <thead><tr><th>Evidence</th><th>Run directory</th><th>Trials</th></tr></thead>
 <tbody>
 <tr><td>Transparent evidence pilot</td><td><code>runs/evidence-20260621-221647-015824</code></td><td>{data["total"]}</td></tr>
-<tr><td>Bargain contrast package</td><td><code>share/bargain</code></td><td>40 total pilot trials across conditions</td></tr>
+<tr><td>Bargain contrast package</td><td><code>share/environments/bargain</code></td><td>40 total pilot trials across conditions</td></tr>
 </tbody>
 </table>
 </section>
@@ -309,7 +309,7 @@ The shareable claim is contrastive: the bargain asymmetry did not transfer to ex
 
 ```bash
 PYTHONPATH=src python3 -m environments.evidence src/environments/evidence/configs/pilot.json
-python3 share/evidence/build_assets.py
+python3 share/environments/evidence/build_assets.py
 ```
 """
     )

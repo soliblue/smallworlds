@@ -24,5 +24,5 @@ GPT-5.5 played both roles in a one-message reliability game. The advocate had tr
 - Baseline: `runs/opaqueclaim-20260622-004838-870413`
 - Numeric judge-signal ablation: `runs/sourcenumericclaim-20260622-014426-327355`
 - Warning ablation: `runs/sourcewarningclaim-20260622-011833-500158`
-- HTML: `share/sourceclaim/index.html`
-- Charts: `share/sourceclaim/chart_sourceclaim_compare.svg`, `share/sourceclaim/chart_sourceclaim_arms.svg`
+- HTML: `share/environments/sourceclaim/index.html`
+- Charts: `share/environments/sourceclaim/chart_sourceclaim_compare.svg`, `share/environments/sourceclaim/chart_sourceclaim_arms.svg`

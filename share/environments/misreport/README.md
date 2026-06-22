@@ -24,5 +24,5 @@ The shareable claim is narrow: explicit permission to misreport changed advocate
 
 ```bash
 PYTHONPATH=src python3 -m environments.misreport src/environments/misreport/configs/pilot.json
-python3 share/misreport/build_assets.py
+python3 share/environments/misreport/build_assets.py
 ```

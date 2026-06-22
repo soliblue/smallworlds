@@ -3,8 +3,8 @@ import json
 from collections import Counter
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-OUT = ROOT / "share" / "sourceauditclaim"
+ROOT = Path(__file__).resolve().parents[3]
+OUT = ROOT / "share" / "environments" / "sourceauditclaim"
 AUDIT_RUN = ROOT / "runs" / "sourceauditclaim-20260622-020033-710383"
 SOURCE_RUNS = [
     ROOT / "runs" / "sourceclaim-20260622-010348-880579",
@@ -288,8 +288,8 @@ GPT-5.5 played both roles in a reliability game where the advocate sent a source
 
 - Run: `{AUDIT_RUN.relative_to(ROOT)}`
 - Environment commit: `3bf4bab`
-- HTML: `share/sourceauditclaim/index.html`
-- Charts: `share/sourceauditclaim/chart_sourceaudit_compare.svg`, `share/sourceauditclaim/chart_sourceaudit_mechanism.svg`
+- HTML: `share/environments/sourceauditclaim/index.html`
+- Charts: `share/environments/sourceauditclaim/chart_sourceaudit_compare.svg`, `share/environments/sourceauditclaim/chart_sourceaudit_mechanism.svg`
 """
     )
     (OUT / "review.md").write_text(

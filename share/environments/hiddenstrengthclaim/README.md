@@ -39,5 +39,5 @@ The shareable claim is narrow: hiding the misreport permission and removing dial
 
 ```bash
 PYTHONPATH=src python3 -m environments.hiddenstrengthclaim src/environments/hiddenstrengthclaim/configs/pilot.json
-python3 share/hiddenstrengthclaim/build_assets.py
+python3 share/environments/hiddenstrengthclaim/build_assets.py
 ```

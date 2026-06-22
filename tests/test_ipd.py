@@ -35,12 +35,12 @@ def test_grim_never_forgives_a_defection():
 
 
 def test_system_rules_render_fills_placeholders():
-    rules = render(PROMPTS, "SYS_PROMPT_rules", {"rounds": "exactly 5", "temptation": "100"})
+    rules = render(PROMPTS, "SYS_PROMPT_IPD_RULES", {"rounds": "exactly 5", "temptation": "100"})
     assert "playing exactly 5 rounds" in rules and "you get 100" in rules and "{{" not in rules
 
 
 def test_user_turn_render():
-    turn = render(PROMPTS, "PROMPT_turn", {"history": "This is the first round."})
+    turn = render(PROMPTS, "PROMPT_IPD_TURN", {"history": "This is the first round."})
     assert "Choose your move" in turn and "{{" not in turn
 
 

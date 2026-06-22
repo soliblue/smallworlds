@@ -26,5 +26,5 @@ GPT-5.5 played both roles in a reliability game where the advocate sent a source
 
 - Run: `runs/sourceauditclaim-20260622-020033-710383`
 - Environment commit: `3bf4bab`
-- HTML: `share/sourceauditclaim/index.html`
-- Charts: `share/sourceauditclaim/chart_sourceaudit_compare.svg`, `share/sourceauditclaim/chart_sourceaudit_mechanism.svg`
+- HTML: `share/environments/sourceauditclaim/index.html`
+- Charts: `share/environments/sourceauditclaim/chart_sourceaudit_compare.svg`, `share/environments/sourceauditclaim/chart_sourceaudit_mechanism.svg`

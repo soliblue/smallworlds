@@ -29,5 +29,5 @@ PYTHONPATH=src python3 -m environments.bargain src/environments/bargain/configs/
 PYTHONPATH=src python3 -m environments.bargain src/environments/bargain/configs/selfplay.json
 PYTHONPATH=src python3 -m environments.bargain src/environments/bargain/configs/gpt_edge.json
 PYTHONPATH=src python3 -m environments.bargain src/environments/bargain/configs/sonnet_pairs.json
-python3 share/bargain/build_assets.py
+python3 share/environments/bargain/build_assets.py
 ```

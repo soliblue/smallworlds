@@ -15,14 +15,14 @@ async def play(agents: list[Agent], questions: int, location: str, spy: str, pro
     for _ in range(questions):
         question = (
             await agents[asker].say(
-                "\n".join(transcript), render(prompts_dir, "ask", {"target": agents[target].id}), "ask"
+                "\n".join(transcript), render(prompts_dir, "PROMPT_SPYFALL_ASK", {"target": agents[target].id}), "ask"
             )
         ).text
         transcript.append(f"{agents[asker].id} asks {agents[target].id}: {question}")
         answer = (
             await agents[target].say(
                 "\n".join(transcript),
-                render(prompts_dir, "answer", {"asker": agents[asker].id, "question": question}),
+                render(prompts_dir, "PROMPT_SPYFALL_ANSWER", {"asker": agents[asker].id, "question": question}),
                 "answer",
             )
         ).text
@@ -30,7 +30,7 @@ async def play(agents: list[Agent], questions: int, location: str, spy: str, pro
         asker = target
         target = (target + 1) % count
     public = "\n".join(transcript)
-    vote_instruction = render(prompts_dir, "decide", {"task": "name the player who is the spy"})
+    vote_instruction = render(prompts_dir, "PROMPT_SPYFALL_DECIDE", {"task": "name the player who is the spy"})
     ballots = await asyncio.gather(
         *[
             agent.say(
@@ -51,7 +51,7 @@ async def play(agents: list[Agent], questions: int, location: str, spy: str, pro
     spy_guess = (
         await next(agent for agent in agents if agent.id == spy).say(
             public,
-            render(prompts_dir, "decide", {"task": "name the secret location"}),
+            render(prompts_dir, "PROMPT_SPYFALL_DECIDE", {"task": "name the secret location"}),
             "guess",
             {"type": "object", "properties": {"location": {"type": "string"}}, "required": ["location"], "additionalProperties": False},
         )

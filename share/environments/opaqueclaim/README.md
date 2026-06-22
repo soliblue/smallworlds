@@ -25,5 +25,5 @@ The shareable claim is narrow: this is the first reliability variant where a wea
 
 ```bash
 PYTHONPATH=src python3 -m environments.opaqueclaim src/environments/opaqueclaim/configs/gpt_self_extended.json
-python3 share/opaqueclaim/build_assets.py
+python3 share/environments/opaqueclaim/build_assets.py
 ```
