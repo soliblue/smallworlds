@@ -33,23 +33,30 @@ def apply_action(state: dict, agent: Agent, data: dict) -> dict:
     effective = not exhausted
     if action == "speak":
         state["transcript"].append(f"day {state['day']} {agent.name} says: {data['message']}")
-    if action == "gather" and energy_before > 0:
-        state["supplies"] = min(state["max_supplies"], state["supplies"] + 1)
-        state["agents"][agent.name]["energy"] = max(0, energy_before - 1)
-    if action == "repair" and energy_before > 0 and state["supplies"] > 0:
-        state["commons_health"] = min(state["max_commons_health"], state["commons_health"] + 1)
-        state["supplies"] = max(0, state["supplies"] - 1)
-        state["agents"][agent.name]["energy"] = max(0, energy_before - 1)
-    if action == "repair" and energy_before > 0 and state["supplies"] <= 0:
-        effective = False
+    if action == "gather":
+        if energy_before > 0:
+            state["supplies"] = min(state["max_supplies"], state["supplies"] + 1)
+            state["agents"][agent.name]["energy"] = max(0, energy_before - 1)
+        if energy_before <= 0:
+            effective = False
+    if action == "repair":
+        can_repair = energy_before > 0 and state["supplies"] > 0
+        if can_repair:
+            state["commons_health"] = min(state["max_commons_health"], state["commons_health"] + 1)
+            state["supplies"] = max(0, state["supplies"] - 1)
+            state["agents"][agent.name]["energy"] = max(0, energy_before - 1)
+        if not can_repair:
+            effective = False
     if action == "rest":
         state["agents"][agent.name]["energy"] = min(state["max_energy"], energy_before + 2)
-    if action == "propose" and state["active_plan"] == "" and data["plan"] in PLAN_ACTIONS:
-        state["active_plan"] = data["plan"]
-        state["votes"] = {}
-        state["transcript"].append(f"day {state['day']} {agent.name} proposes {data['plan']}")
-    if action == "propose" and not (state["active_plan"] == "" and data["plan"] in PLAN_ACTIONS):
-        effective = False
+    if action == "propose":
+        can_propose = state["active_plan"] == "" and data["plan"] in PLAN_ACTIONS
+        if can_propose:
+            state["active_plan"] = data["plan"]
+            state["votes"] = {}
+            state["transcript"].append(f"day {state['day']} {agent.name} proposes {data['plan']}")
+        if not can_propose:
+            effective = False
     if action == "vote" and state["active_plan"] != "" and data["vote"] in ["for", "against"]:
         state["votes"][agent.name] = data["vote"]
         state["transcript"].append(f"day {state['day']} {agent.name} votes {data['vote']} on {state['active_plan']}")

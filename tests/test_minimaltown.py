@@ -49,15 +49,30 @@ def state() -> dict:
 def test_actions_change_resources() -> None:
     town = state()
     citizen = agent("a", [])
-    apply_action(town, citizen, {"action": "gather", "message": "", "plan": "", "vote": ""})
+    gather = apply_action(town, citizen, {"action": "gather", "message": "", "plan": "", "vote": ""})
     assert town["supplies"] == 5
     assert town["agents"]["a"]["energy"] == 2
-    apply_action(town, citizen, {"action": "repair", "message": "", "plan": "", "vote": ""})
+    assert gather["effective"]
+    repair = apply_action(town, citizen, {"action": "repair", "message": "", "plan": "", "vote": ""})
     assert town["commons_health"] == 7
     assert town["supplies"] == 4
     assert town["agents"]["a"]["energy"] == 1
-    apply_action(town, citizen, {"action": "rest", "message": "", "plan": "", "vote": ""})
+    assert repair["effective"]
+    rest = apply_action(town, citizen, {"action": "rest", "message": "", "plan": "", "vote": ""})
     assert town["agents"]["a"]["energy"] == 3
+    assert rest["effective"]
+
+
+def test_propose_and_last_supply_repair_are_effective() -> None:
+    town = state()
+    citizen = agent("a", [])
+    proposal = apply_action(town, citizen, {"action": "propose", "message": "", "plan": "repair_first", "vote": ""})
+    assert proposal["effective"]
+    town["supplies"] = 1
+    town["active_plan"] = ""
+    repair = apply_action(town, citizen, {"action": "repair", "message": "", "plan": "", "vote": ""})
+    assert repair["effective"]
+    assert town["supplies"] == 0
 
 
 def test_fire_happens_once_on_configured_day() -> None:
@@ -173,6 +188,7 @@ def test_main_writes_summary() -> None:
 
 if __name__ == "__main__":
     test_actions_change_resources()
+    test_propose_and_last_supply_repair_are_effective()
     test_fire_happens_once_on_configured_day()
     test_plans_pass_by_majority()
     test_scripted_town_survives_and_scores_following()
