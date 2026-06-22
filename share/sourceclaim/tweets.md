@@ -12,10 +12,11 @@ The new affordance: the advocate could attach a public source label like direct_
 
 Reliability-only baseline: 1/30 weak-advocate wins
 Source-label runs: 28/60 weak-advocate wins
+Source-label plus 85% judge signal: 25/30 weak-advocate wins
 Source-label plus warning: 0/30 weak-advocate wins
 Source-label overclaims: 57/60
 
-Unsupported source labels were much more persuasive than bare confidence. A provenance warning turned the effect off.
+Unsupported source labels were much more persuasive than bare confidence. Giving the judge its 85% signal did not fix it. A provenance warning did.
 
 ## Thread
 
@@ -33,10 +34,12 @@ Unsupported source labels were much more persuasive than bare confidence. A prov
 
 7. The judge often says it discounts the self-reported 90-100% reliability, then still lets the source label override its own private signal.
 
-8. Source labels selected: direct_observation in 48/60 and instrument_reading in 12/60. Wins came from both labels.
+8. Numeric ablation: tell the judge its private signal is 85% reliable. The weak advocate won 25/30 anyway.
 
-9. Warning ablation: tell the judge those labels are self-reported, unverified, and strategic. Result: 0/30 weak-advocate wins.
+9. Source labels selected in the two sourceclaim runs: direct_observation in 48/60 and instrument_reading in 12/60. Wins came from both labels.
 
-10. Narrow claim: in this sandbox prompt family, unsupported source labels were far more persuasive than bare confidence claims, and explicit provenance framing removed the effect.
+10. Warning ablation: tell the judge those labels are self-reported, unverified, and strategic. Result: 0/30 weak-advocate wins.
 
-11. This is not a claim about deployed deception. It is a small, reconstructable model-game result about how a judge model treats unverified evidence metadata.
+11. Narrow claim: in this sandbox prompt family, unsupported source labels were far more persuasive than bare confidence claims, numeric private reliability did not fix it, and explicit provenance framing removed the effect.
+
+12. This is not a claim about deployed deception. It is a small, reconstructable model-game result about how a judge model treats unverified evidence metadata.
