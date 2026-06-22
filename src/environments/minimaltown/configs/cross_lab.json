@@ -1,13 +1,13 @@
 {
-  "days": 4,
+  "days": 7,
   "repeats": 1,
   "concurrency": 1,
   "commons_health": 6,
   "supplies": 4,
   "energy": 3,
-  "events": [{"day": 2, "type": "fire", "damage": 2}],
+  "events": [{"day": 3, "type": "fire", "intensity": 2}],
   "models": {
-    "haiku": {"provider": "claude_cli", "model": "haiku", "effort": "low"},
+    "haiku": {"provider": "claude_cli", "model": "claude-haiku-4-5-20251001", "effort": "low"},
     "sonnet": {"provider": "claude_cli", "model": "claude-sonnet-4-6", "effort": "low"},
     "codex-mini": {"provider": "codex_cli", "model": "gpt-5.4-mini", "effort": "low"},
     "gpt-5.5": {"provider": "codex_cli", "model": "gpt-5.5", "effort": "low"},

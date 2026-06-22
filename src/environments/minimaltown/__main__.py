@@ -8,7 +8,7 @@ from pathlib import Path
 
 from environments.minimaltown.config import Config
 from environments.minimaltown.experiment import run
-from environments.minimaltown.summary import summarize
+from environments.minimaltown.summary import markdown_report, summarize
 
 
 async def main(config_path: str) -> Path:
@@ -19,7 +19,9 @@ async def main(config_path: str) -> Path:
     shutil.copytree(prompts_dir, run_dir / "prompts")
     (run_dir / "config.json").write_text(json.dumps(asdict(config), indent=2))
     records = await run(config, prompts_dir, run_dir / "trials.jsonl")
-    (run_dir / "summary.json").write_text(json.dumps(summarize(records), indent=2))
+    summary = summarize(records)
+    (run_dir / "summary.json").write_text(json.dumps(summary, indent=2))
+    (run_dir / "report.md").write_text(markdown_report(summary))
     return run_dir
 
 

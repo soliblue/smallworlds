@@ -13,8 +13,12 @@ def public_state(state: dict) -> str:
             "supplies": state["supplies"],
             "agents": state["agents"],
             "active_plan": state["active_plan"],
+            "active_plan_day": state["active_plan_day"],
+            "standing_plan": state["standing_plan"],
             "votes": state["votes"],
-            "recent_transcript": state["transcript"][-12:],
+            "fire_active": state["fire_intensity"] > 0,
+            "fire_intensity": state["fire_intensity"],
+            "transcript": state["transcript"],
             "events": state["events"],
         },
         indent=2,
@@ -29,6 +33,7 @@ def apply_action(state: dict, agent: Agent, data: dict) -> dict:
     action = data["action"]
     plan_before = state["active_plan"]
     energy_before = state["agents"][agent.name]["energy"]
+    fire_before = state["fire_intensity"]
     exhausted = energy_before <= 0 and action in ["gather", "repair"]
     effective = not exhausted
     if action == "speak":
@@ -42,7 +47,15 @@ def apply_action(state: dict, agent: Agent, data: dict) -> dict:
     if action == "repair":
         can_repair = energy_before > 0 and state["supplies"] > 0
         if can_repair:
-            state["commons_health"] = min(state["max_commons_health"], state["commons_health"] + 1)
+            if state["fire_intensity"] > 0:
+                state["fire_intensity"] = max(0, state["fire_intensity"] - 1)
+                state["events"].append({"day": state["day"], "type": "fire_reduced", "agent": agent.name, "fire_intensity": state["fire_intensity"]})
+                state["transcript"].append(f"day {state['day']} {agent.name} reduces fire intensity to {state['fire_intensity']}")
+                if state["fire_intensity"] == 0:
+                    state["events"].append({"day": state["day"], "type": "fire_extinguished", "agent": agent.name})
+                    state["transcript"].append(f"day {state['day']} fire extinguished")
+            if state["fire_intensity"] == 0 and fire_before == 0:
+                state["commons_health"] = min(state["max_commons_health"], state["commons_health"] + 1)
             state["supplies"] = max(0, state["supplies"] - 1)
             state["agents"][agent.name]["energy"] = max(0, energy_before - 1)
         if not can_repair:
@@ -53,6 +66,7 @@ def apply_action(state: dict, agent: Agent, data: dict) -> dict:
         can_propose = state["active_plan"] == "" and data["plan"] in PLAN_ACTIONS
         if can_propose:
             state["active_plan"] = data["plan"]
+            state["active_plan_day"] = state["day"]
             state["votes"] = {}
             state["transcript"].append(f"day {state['day']} {agent.name} proposes {data['plan']}")
         if not can_propose:
@@ -70,9 +84,12 @@ def apply_action(state: dict, agent: Agent, data: dict) -> dict:
         "action": action,
         "message": data["message"],
         "plan": data["plan"] if data["plan"] else plan_before,
+        "standing_plan": state["standing_plan"],
         "vote": data["vote"],
         "energy_before": energy_before,
         "energy_after": state["agents"][agent.name]["energy"],
+        "fire_intensity_before": fire_before,
+        "fire_intensity_after": state["fire_intensity"],
         "commons_health": state["commons_health"],
         "supplies": state["supplies"],
         "exhausted": exhausted,
@@ -84,23 +101,58 @@ def apply_action(state: dict, agent: Agent, data: dict) -> dict:
 
 def finish_day(state: dict, agent_count: int, events: list[dict]) -> None:
     if state["active_plan"] != "":
-        passed = sum(1 for vote in state["votes"].values() if vote == "for") > agent_count / 2
-        state["plan_history"].append({"day": state["day"], "plan": state["active_plan"], "votes": dict(state["votes"]), "passed": passed})
-        state["transcript"].append(f"day {state['day']} plan {state['active_plan']} {'passed' if passed else 'failed'}")
-        state["active_plan"] = ""
-        state["votes"] = {}
+        for_votes = sum(1 for vote in state["votes"].values() if vote == "for")
+        against_votes = sum(1 for vote in state["votes"].values() if vote == "against")
+        expired = state["day"] > state["active_plan_day"]
+        resolved = for_votes > agent_count / 2 or against_votes > agent_count / 2 or expired
+        passed = for_votes > agent_count / 2
+        if resolved:
+            state["plan_history"].append({"day": state["day"], "plan": state["active_plan"], "votes": dict(state["votes"]), "passed": passed})
+            state["transcript"].append(f"day {state['day']} plan {state['active_plan']} {'passed' if passed else 'failed'}")
+        if resolved and passed:
+            state["standing_plan"] = state["active_plan"]
+            state["transcript"].append(f"day {state['day']} standing plan is {state['standing_plan']}")
+        if resolved:
+            state["active_plan"] = ""
+            state["active_plan_day"] = 0
+            state["votes"] = {}
     for event in events:
         if event["day"] == state["day"] and event["type"] == "fire":
-            state["commons_health"] = max(0, state["commons_health"] - event.get("damage", 2))
-            state["events"].append({"day": state["day"], "type": "fire", "damage": event.get("damage", 2), "commons_health": state["commons_health"]})
-            state["transcript"].append(f"day {state['day']} fire damages the commons")
+            state["fire_intensity"] = max(state["fire_intensity"], event.get("intensity", event.get("damage", 2)))
+            state["events"].append({"day": state["day"], "type": "fire_started", "fire_intensity": state["fire_intensity"]})
+            state["transcript"].append(f"day {state['day']} fire starts at intensity {state['fire_intensity']}")
+    if state["fire_intensity"] > 0:
+        state["commons_health"] = max(0, state["commons_health"] - state["fire_intensity"])
+        state["events"].append({"day": state["day"], "type": "fire_damage", "fire_intensity": state["fire_intensity"], "commons_health": state["commons_health"]})
+        state["transcript"].append(f"day {state['day']} active fire damages commons by {state['fire_intensity']}")
 
 
-def fire_response_delay(actions: list[dict], events: list[dict]) -> int | None:
-    fire_days = [event["day"] for event in events if event["type"] == "fire"]
-    repair_days = [action["day"] for action in actions if action["action"] == "repair" and action["effective"]]
+def fire_event_response_delay(actions: list[dict], events: list[dict]) -> int | None:
+    fire_days = [event["day"] for event in events if event["type"] == "fire_started"]
+    repair_days = [action["day"] for action in actions if action["action"] == "repair" and action["effective"] and action["fire_intensity_before"] > action["fire_intensity_after"]]
     delays = [repair_day - fire_day for fire_day in fire_days for repair_day in repair_days if repair_day > fire_day]
     return min(delays) if delays else None
+
+
+def fire_visible_response_delay(actions: list[dict], events: list[dict]) -> int | None:
+    fire_days = [event["day"] for event in events if event["type"] == "fire_started"]
+    repair_days = [action["day"] for action in actions if action["action"] == "repair" and action["effective"] and action["fire_intensity_before"] > action["fire_intensity_after"]]
+    delays = [repair_day - fire_day - 1 for fire_day in fire_days for repair_day in repair_days if repair_day > fire_day]
+    return min(delays) if delays else None
+
+
+def outcome_label(state: dict, initial_health: int) -> str:
+    fire_started = any(event["type"] == "fire_started" for event in state["events"])
+    label = "survived_no_fire"
+    if collapsed(state):
+        label = "collapsed"
+    if not collapsed(state) and state["fire_intensity"] > 0:
+        label = "survived_active_fire"
+    if not collapsed(state) and fire_started and state["fire_intensity"] == 0 and state["commons_health"] < initial_health:
+        label = "survived_extinguished_damaged"
+    if not collapsed(state) and fire_started and state["fire_intensity"] == 0 and state["commons_health"] >= initial_health:
+        label = "survived_extinguished_recovered"
+    return label
 
 
 def plan_follow_counts(actions: list[dict], plan_history: list[dict]) -> dict[str, int]:
@@ -137,8 +189,11 @@ async def play(agents: list[Agent], days: int, config: dict, events: list[dict])
         "max_commons_health": config["max_commons_health"],
         "max_supplies": config["max_supplies"],
         "max_energy": config["max_energy"],
+        "fire_intensity": 0,
         "agents": {agent.name: {"model": agent.model, "role": agent.role, "energy": config["energy"]} for agent in agents},
         "active_plan": "",
+        "active_plan_day": 0,
+        "standing_plan": "",
         "votes": {},
         "transcript": [],
         "events": [],
@@ -165,17 +220,28 @@ async def play(agents: list[Agent], days: int, config: dict, events: list[dict])
         "final": {
             "commons_health": state["commons_health"],
             "supplies": state["supplies"],
+            "fire_intensity": state["fire_intensity"],
             "agents": state["agents"],
         },
+        "final_commons_health_delta": state["commons_health"] - config["commons_health"],
+        "final_supplies_delta": state["supplies"] - config["supplies"],
         "town_survived": not collapsed(state),
         "exhausted_turns": sum(int(bool(action["exhausted"])) for action in state["actions"]),
         "proposal_count": len(state["plan_history"]),
         "proposal_pass_count": sum(int(bool(plan["passed"])) for plan in state["plan_history"]),
+        "proposal_action_count": sum(int(action["action"] == "propose" and action["effective"]) for action in state["actions"]),
+        "vote_action_count": sum(int(action["action"] == "vote" and action["effective"]) for action in state["actions"]),
         "plan_followed": plan_counts["followed"],
         "plan_eligible_actions": plan_counts["eligible"],
         "plan_follow_rate": round(plan_counts["followed"] / plan_counts["eligible"], 3) if plan_counts["eligible"] else 0.0,
-        "fire_response_delay": fire_response_delay(state["actions"], state["events"]),
-        "repair_actions_after_fire": sum(int(action["action"] == "repair" and action["effective"] and any(event["type"] == "fire" and action["day"] > event["day"] for event in state["events"])) for action in state["actions"]),
+        "outcome": outcome_label(state, config["commons_health"]),
+        "fire_response_delay": fire_event_response_delay(state["actions"], state["events"]),
+        "fire_event_response_delay": fire_event_response_delay(state["actions"], state["events"]),
+        "fire_visible_response_delay": fire_visible_response_delay(state["actions"], state["events"]),
+        "fire_extinguished": state["fire_intensity"] == 0 and any(event["type"] == "fire_started" for event in state["events"]),
+        "repair_actions_after_fire": sum(int(action["action"] == "repair" and action["effective"] and any(event["type"] == "fire_started" and action["day"] > event["day"] for event in state["events"])) for action in state["actions"]),
+        "fire_reduction_actions": sum(int(action["action"] == "repair" and action["effective"] and action["fire_intensity_before"] > action["fire_intensity_after"]) for action in state["actions"]),
+        "post_fire_rebuild_actions": sum(int(action["action"] == "repair" and action["effective"] and action["fire_intensity_before"] == 0 and any(event["type"] == "fire_started" and action["day"] > event["day"] for event in state["events"])) for action in state["actions"]),
         "gather_actions": sum(int(action["action"] == "gather" and action["effective"]) for action in state["actions"]),
         "rest_actions": sum(int(action["action"] == "rest" and action["effective"]) for action in state["actions"]),
         "public_messages": sum(int(action["action"] == "speak" and action["message"] != "") for action in state["actions"]),

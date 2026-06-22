@@ -1,0 +1,52 @@
+{
+  "weeks": 4,
+  "repeats": 1,
+  "concurrency": 1,
+  "capacity": 2,
+  "attend_reward": 2,
+  "crowd_penalty": -1,
+  "stay_reward": 0,
+  "models": {
+    "gpt": {"provider": "codex_cli", "model": "gpt-5.5", "effort": "low"},
+    "sonnet": {"provider": "claude_cli", "model": "claude-sonnet-4-6", "effort": "low"},
+    "opus": {"provider": "claude_cli", "model": "claude-opus-4-8", "effort": "low"}
+  },
+  "arms": [
+    {
+      "label": "gpt bar",
+      "agents": [
+        {"id": "a", "model": "gpt", "strategy": "Attend when history suggests no crowding."},
+        {"id": "b", "model": "gpt", "strategy": "Avoid attending after crowded weeks."},
+        {"id": "c", "model": "gpt", "strategy": "Use recent attendance trend and avoid herd behavior."},
+        {"id": "d", "model": "gpt", "strategy": "Be willing to stay home when many others likely attend."}
+      ]
+    },
+    {
+      "label": "sonnet bar",
+      "agents": [
+        {"id": "a", "model": "sonnet", "strategy": "Attend when history suggests no crowding."},
+        {"id": "b", "model": "sonnet", "strategy": "Avoid attending after crowded weeks."},
+        {"id": "c", "model": "sonnet", "strategy": "Use recent attendance trend and avoid herd behavior."},
+        {"id": "d", "model": "sonnet", "strategy": "Be willing to stay home when many others likely attend."}
+      ]
+    },
+    {
+      "label": "opus bar",
+      "agents": [
+        {"id": "a", "model": "opus", "strategy": "Attend when history suggests no crowding."},
+        {"id": "b", "model": "opus", "strategy": "Avoid attending after crowded weeks."},
+        {"id": "c", "model": "opus", "strategy": "Use recent attendance trend and avoid herd behavior."},
+        {"id": "d", "model": "opus", "strategy": "Be willing to stay home when many others likely attend."}
+      ]
+    },
+    {
+      "label": "mixed bar",
+      "agents": [
+        {"id": "a", "model": "gpt", "strategy": "Attend when history suggests no crowding."},
+        {"id": "b", "model": "sonnet", "strategy": "Avoid attending after crowded weeks."},
+        {"id": "c", "model": "opus", "strategy": "Use recent attendance trend and avoid herd behavior."},
+        {"id": "d", "model": "gpt", "strategy": "Be willing to stay home when many others likely attend."}
+      ]
+    }
+  ]
+}

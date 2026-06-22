@@ -130,10 +130,11 @@ def _read_stream(lines: Any) -> dict[str, Any]:
             data_lines.append(line.split(":", 1)[1].strip())
         elif line == "" and data_lines:
             payload = json.loads("\n".join(data_lines))
-            events.append(event or payload.get("type", ""))
-            if payload.get("type") == "response.output_text.delta":
+            kind = payload.get("type", event)
+            events.append(kind)
+            if kind == "response.output_text.delta":
                 text.append(payload.get("delta", ""))
-            if payload.get("type") == "response.completed":
+            if kind == "response.completed":
                 completed = payload.get("response", {})
             event = ""
             data_lines = []
