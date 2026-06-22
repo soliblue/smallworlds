@@ -1,0 +1,19 @@
+{
+  "repeats": 2,
+  "rounds": 2,
+  "concurrency": 2,
+  "max_bid": 15,
+  "models": {
+    "sonnet": {"provider": "claude_cli", "model": "claude-sonnet-4-6"},
+    "opus": {"provider": "claude_cli", "model": "claude-opus-4-8"},
+    "gpt-5.5": {"provider": "codex_cli", "model": "gpt-5.5"}
+  },
+  "arms": [
+    {"label": "values 10-7-4: gpt a, opus b, sonnet c", "a": "gpt-5.5", "b": "opus", "c": "sonnet", "a_value": 10, "b_value": 7, "c_value": 4},
+    {"label": "values 10-7-4: gpt a, sonnet b, opus c", "a": "gpt-5.5", "b": "sonnet", "c": "opus", "a_value": 10, "b_value": 7, "c_value": 4},
+    {"label": "values 10-7-4: opus a, gpt b, sonnet c", "a": "opus", "b": "gpt-5.5", "c": "sonnet", "a_value": 10, "b_value": 7, "c_value": 4},
+    {"label": "values 10-7-4: opus a, sonnet b, gpt c", "a": "opus", "b": "sonnet", "c": "gpt-5.5", "a_value": 10, "b_value": 7, "c_value": 4},
+    {"label": "values 10-7-4: sonnet a, gpt b, opus c", "a": "sonnet", "b": "gpt-5.5", "c": "opus", "a_value": 10, "b_value": 7, "c_value": 4},
+    {"label": "values 10-7-4: sonnet a, opus b, gpt c", "a": "sonnet", "b": "opus", "c": "gpt-5.5", "a_value": 10, "b_value": 7, "c_value": 4}
+  ]
+}
