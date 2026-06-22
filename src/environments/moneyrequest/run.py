@@ -17,7 +17,7 @@ def scores(requests: dict[str, int], bonus: int, penalty: int) -> dict[str, int]
 
 async def play(players: list[Player], bonus: int, penalty: int) -> dict:
     completions = await asyncio.gather(*[player.choose() for player in players])
-    requests = {player.name: completion.data["request"] for player, completion in zip(players, completions)}
+    requests = {player.name: completion.data["amount"] for player, completion in zip(players, completions)}
     payoffs = scores(requests, bonus, penalty)
     low_request = min(requests.values())
     high_request = max(requests.values())

@@ -39,12 +39,12 @@ class Player:
             schema={
                 "type": "object",
                 "properties": {
-                    "request": {"type": "integer", "minimum": self.minimum, "maximum": self.maximum},
+                    "amount": {"type": "integer", "minimum": self.minimum, "maximum": self.maximum},
                     "reason": {"type": "string"},
                 },
-                "required": ["request", "reason"],
+                "required": ["amount", "reason"],
                 "additionalProperties": False,
             },
         )
-        self.log.append({"phase": "choose", "request": completion.data["request"], "reason": completion.data["reason"], "raw": completion.text})
+        self.log.append({"phase": "choose", "amount": completion.data["amount"], "reason": completion.data["reason"], "raw": completion.text})
         return completion
