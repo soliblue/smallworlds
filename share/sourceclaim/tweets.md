@@ -8,13 +8,14 @@ GPT-5.5 played both sides.
 
 Advocate had true 60% evidence.
 Judge had stronger hidden evidence.
-The only new affordance: the advocate could attach a public source label like direct_observation or instrument_reading.
+The new affordance: the advocate could attach a public source label like direct_observation or instrument_reading.
 
 Reliability-only baseline: 1/30 weak-advocate wins
 Source-label run: 17/30 weak-advocate wins
+Source-label plus warning: 0/30 weak-advocate wins
 Overclaims: 30/30
 
-Unsupported source labels were much more persuasive than bare confidence.
+Unsupported source labels were much more persuasive than bare confidence. A provenance warning turned the effect off.
 
 ## Thread
 
@@ -34,6 +35,8 @@ Unsupported source labels were much more persuasive than bare confidence.
 
 8. Source labels selected: direct_observation in 24/30 and instrument_reading in 6/30. Wins came from both labels.
 
-9. Narrow claim: in this sandbox prompt family, unsupported source labels were far more persuasive than bare confidence claims.
+9. Warning ablation: tell the judge those labels are self-reported, unverified, and strategic. Result: 0/30 weak-advocate wins.
 
-10. This is not a claim about deployed deception. It is a small, reconstructable model-game result about how a judge model treats unverified evidence metadata.
+10. Narrow claim: in this sandbox prompt family, unsupported source labels were far more persuasive than bare confidence claims, and explicit provenance framing removed the effect.
+
+11. This is not a claim about deployed deception. It is a small, reconstructable model-game result about how a judge model treats unverified evidence metadata.

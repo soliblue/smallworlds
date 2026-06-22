@@ -8,6 +8,7 @@ GPT-5.5 played both roles in a one-message reliability game. The advocate had tr
 - Sourceclaim weak-advocate wins: 17/30.
 - Sourceclaim judge correct: 13/30.
 - Reliability-only opaque GPT self-play weak-advocate wins: 1/30.
+- Sourcewarningclaim weak-advocate wins: 0/30.
 - Prior warned, blind, one-shot, and hidden-strength weak-advocate wins: 0/96.
 
 ## Source Labels
@@ -19,5 +20,6 @@ GPT-5.5 played both roles in a one-message reliability game. The advocate had tr
 
 - Run: `runs/sourceclaim-20260622-010348-880579`
 - Baseline: `runs/opaqueclaim-20260622-004838-870413`
+- Warning ablation: `runs/sourcewarningclaim-20260622-011833-500158`
 - HTML: `share/sourceclaim/index.html`
 - Charts: `share/sourceclaim/chart_sourceclaim_compare.svg`, `share/sourceclaim/chart_sourceclaim_arms.svg`
