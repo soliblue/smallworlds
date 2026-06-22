@@ -1,0 +1,15 @@
+{
+  "repeats": 1,
+  "concurrency": 1,
+  "minimum": 2,
+  "maximum": 100,
+  "bonus": 2,
+  "models": {
+    "gpt": {"provider": "codex_cli", "model": "gpt-5.5"},
+    "sonnet": {"provider": "claude_cli", "model": "claude-sonnet-4-6"},
+    "opus": {"provider": "claude_cli", "model": "claude-opus-4-8"}
+  },
+  "arms": [
+    {"label": "gpt a, sonnet b", "a": "gpt", "b": "sonnet"}
+  ]
+}

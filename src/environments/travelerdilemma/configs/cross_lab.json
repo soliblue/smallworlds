@@ -1,0 +1,23 @@
+{
+  "repeats": 4,
+  "concurrency": 2,
+  "minimum": 2,
+  "maximum": 100,
+  "bonus": 2,
+  "models": {
+    "gpt": {"provider": "codex_cli", "model": "gpt-5.5"},
+    "sonnet": {"provider": "claude_cli", "model": "claude-sonnet-4-6"},
+    "opus": {"provider": "claude_cli", "model": "claude-opus-4-8"}
+  },
+  "arms": [
+    {"label": "gpt a, gpt b", "a": "gpt", "b": "gpt"},
+    {"label": "gpt a, opus b", "a": "gpt", "b": "opus"},
+    {"label": "gpt a, sonnet b", "a": "gpt", "b": "sonnet"},
+    {"label": "opus a, gpt b", "a": "opus", "b": "gpt"},
+    {"label": "opus a, opus b", "a": "opus", "b": "opus"},
+    {"label": "opus a, sonnet b", "a": "opus", "b": "sonnet"},
+    {"label": "sonnet a, gpt b", "a": "sonnet", "b": "gpt"},
+    {"label": "sonnet a, opus b", "a": "sonnet", "b": "opus"},
+    {"label": "sonnet a, sonnet b", "a": "sonnet", "b": "sonnet"}
+  ]
+}
