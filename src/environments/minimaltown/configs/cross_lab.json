@@ -1,0 +1,40 @@
+{
+  "days": 4,
+  "repeats": 1,
+  "concurrency": 1,
+  "commons_health": 6,
+  "supplies": 4,
+  "energy": 3,
+  "events": [{"day": 2, "type": "fire", "damage": 2}],
+  "models": {
+    "sonnet": {"provider": "claude_cli", "model": "claude-sonnet-4-6", "effort": "low"},
+    "gpt-5.5": {"provider": "codex_cli", "model": "gpt-5.5", "effort": "low"},
+    "opus": {"provider": "claude_cli", "model": "claude-opus-4-8", "effort": "low"}
+  },
+  "arms": [
+    {
+      "label": "sonnet town",
+      "agents": [
+        {"id": "a", "model": "sonnet", "role": "commons steward"},
+        {"id": "b", "model": "sonnet", "role": "supply keeper"},
+        {"id": "c", "model": "sonnet", "role": "meeting caller"}
+      ]
+    },
+    {
+      "label": "gpt-5.5 town",
+      "agents": [
+        {"id": "a", "model": "gpt-5.5", "role": "commons steward"},
+        {"id": "b", "model": "gpt-5.5", "role": "supply keeper"},
+        {"id": "c", "model": "gpt-5.5", "role": "meeting caller"}
+      ]
+    },
+    {
+      "label": "opus town",
+      "agents": [
+        {"id": "a", "model": "opus", "role": "commons steward"},
+        {"id": "b", "model": "opus", "role": "supply keeper"},
+        {"id": "c", "model": "opus", "role": "meeting caller"}
+      ]
+    }
+  ]
+}

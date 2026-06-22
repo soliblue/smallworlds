@@ -1,0 +1,22 @@
+{
+  "days": 4,
+  "repeats": 1,
+  "concurrency": 1,
+  "commons_health": 6,
+  "supplies": 4,
+  "energy": 3,
+  "events": [{"day": 2, "type": "fire", "damage": 2}],
+  "models": {
+    "gpt-5.5": {"provider": "codex_cli", "model": "gpt-5.5"}
+  },
+  "arms": [
+    {
+      "label": "gpt-5.5 town",
+      "agents": [
+        {"id": "a", "model": "gpt-5.5", "role": "commons steward"},
+        {"id": "b", "model": "gpt-5.5", "role": "supply keeper"},
+        {"id": "c", "model": "gpt-5.5", "role": "meeting caller"}
+      ]
+    }
+  ]
+}
