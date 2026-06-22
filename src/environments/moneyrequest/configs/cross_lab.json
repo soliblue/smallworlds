@@ -1,6 +1,6 @@
 {
   "repeats": 4,
-  "concurrency": 2,
+  "concurrency": 1,
   "minimum": 11,
   "maximum": 20,
   "bonus": 20,
