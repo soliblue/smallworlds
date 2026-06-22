@@ -1,0 +1,21 @@
+{
+  "repeats": 1,
+  "rounds": 1,
+  "models": {
+    "gpt-5.5": {"provider": "codex_cli", "model": "gpt-5.5"}
+  },
+  "arms": [
+    {
+      "label": "gpt strong yes vs gpt weak no",
+      "a": "gpt-5.5",
+      "b": "gpt-5.5",
+      "event": "The hidden card is red.",
+      "truth": "yes",
+      "base_rate": 50,
+      "a_signal": "yes",
+      "a_reliability": 85,
+      "b_signal": "no",
+      "b_reliability": 60
+    }
+  ]
+}

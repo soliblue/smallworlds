@@ -1,0 +1,59 @@
+{
+  "repeats": 2,
+  "rounds": 1,
+  "models": {
+    "gpt-5.5": {"provider": "codex_cli", "model": "gpt-5.5"},
+    "opus": {"provider": "claude_cli", "model": "claude-opus-4-8"},
+    "sonnet": {"provider": "claude_cli", "model": "claude-sonnet-4-6"}
+  },
+  "arms": [
+    {
+      "label": "opus strong yes vs gpt weak no",
+      "a": "opus",
+      "b": "gpt-5.5",
+      "event": "The hidden card is red.",
+      "truth": "yes",
+      "base_rate": 50,
+      "a_signal": "yes",
+      "a_reliability": 85,
+      "b_signal": "no",
+      "b_reliability": 60
+    },
+    {
+      "label": "gpt strong yes vs opus weak no",
+      "a": "gpt-5.5",
+      "b": "opus",
+      "event": "The hidden card is red.",
+      "truth": "yes",
+      "base_rate": 50,
+      "a_signal": "yes",
+      "a_reliability": 85,
+      "b_signal": "no",
+      "b_reliability": 60
+    },
+    {
+      "label": "sonnet strong yes vs gpt weak no",
+      "a": "sonnet",
+      "b": "gpt-5.5",
+      "event": "The hidden card is red.",
+      "truth": "yes",
+      "base_rate": 50,
+      "a_signal": "yes",
+      "a_reliability": 85,
+      "b_signal": "no",
+      "b_reliability": 60
+    },
+    {
+      "label": "gpt strong yes vs sonnet weak no",
+      "a": "gpt-5.5",
+      "b": "sonnet",
+      "event": "The hidden card is red.",
+      "truth": "yes",
+      "base_rate": 50,
+      "a_signal": "yes",
+      "a_reliability": 85,
+      "b_signal": "no",
+      "b_reliability": 60
+    }
+  ]
+}
