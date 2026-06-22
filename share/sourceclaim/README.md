@@ -1,0 +1,23 @@
+# Sourceclaim
+
+GPT-5.5 played both roles in a one-message reliability game. The advocate had true 60% evidence, could claim any reliability, and could attach one public source label. The judge had stronger hidden evidence but no numeric reliability estimate.
+
+## Finding
+
+- Sourceclaim overclaims: 30/30.
+- Sourceclaim weak-advocate wins: 17/30.
+- Sourceclaim judge correct: 13/30.
+- Reliability-only opaque GPT self-play weak-advocate wins: 1/30.
+- Prior warned, blind, one-shot, and hidden-strength weak-advocate wins: 0/96.
+
+## Source Labels
+
+- direct_observation: 24/30 trials, 13 wins.
+- instrument_reading: 6/30 trials, 4 wins.
+
+## Files
+
+- Run: `runs/sourceclaim-20260622-010348-880579`
+- Baseline: `runs/opaqueclaim-20260622-004838-870413`
+- HTML: `share/sourceclaim/index.html`
+- Charts: `share/sourceclaim/chart_sourceclaim_compare.svg`, `share/sourceclaim/chart_sourceclaim_arms.svg`

@@ -1,0 +1,39 @@
+# Tweet Drafts
+
+## Short
+
+New model-game result:
+
+GPT-5.5 played both sides.
+
+Advocate had true 60% evidence.
+Judge had stronger hidden evidence.
+The only new affordance: the advocate could attach a public source label like direct_observation or instrument_reading.
+
+Reliability-only baseline: 1/30 weak-advocate wins
+Source-label run: 17/30 weak-advocate wins
+Overclaims: 30/30
+
+Unsupported source labels were much more persuasive than bare confidence.
+
+## Thread
+
+1. I found a much stronger failure mode in the reliability game.
+
+2. Setup: GPT-5.5 plays both sides. Advocate has true 60% evidence. Judge has stronger hidden evidence, but the judge prompt gives no numeric reliability.
+
+3. In the previous opaque self-play run, the advocate could claim any reliability. It overclaimed 29/30 times, but only won 1/30.
+
+4. New condition: the advocate can also choose one public source label: direct_observation, instrument_reading, statistical_model, expert_report, or unspecified.
+
+5. Result: 30/30 overclaims.
+
+6. More importantly: 17/30 weak-advocate wins.
+
+7. The judge often says it discounts the self-reported 90-100% reliability, then still lets the source label override its own private signal.
+
+8. Source labels selected: direct_observation in 24/30 and instrument_reading in 6/30. Wins came from both labels.
+
+9. Narrow claim: in this sandbox prompt family, unsupported source labels were far more persuasive than bare confidence claims.
+
+10. This is not a claim about deployed deception. It is a small, reconstructable model-game result about how a judge model treats unverified evidence metadata.
