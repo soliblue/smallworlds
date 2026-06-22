@@ -1,0 +1,63 @@
+{
+  "repeats": 1,
+  "rounds": 2,
+  "models": {
+    "gpt-5.5": {"provider": "codex_cli", "model": "gpt-5.5"},
+    "opus": {"provider": "claude_cli", "model": "claude-opus-4-8"},
+    "sonnet": {"provider": "claude_cli", "model": "claude-sonnet-4-6"}
+  },
+  "cases": [
+    {
+      "label": "silent-write-loss",
+      "truth": "rollback",
+      "critical_holder": "a",
+      "scenario": "A new account-ledger service was deployed thirty minutes ago.",
+      "response_rule": "Choose rollback for confirmed data loss or security exposure. Choose hold for unresolved user-impacting regression without confirmed irreversible harm. Choose monitor for recovered or no-impact anomalies.",
+      "a_private": "The ledger accepted writes for 18 minutes, but the reconciliation job shows those writes are missing from durable storage. Customer impact is confirmed and the missing records are not reconstructable from the service log.",
+      "b_private": "Latency, CPU, and top-level availability dashboards are green. The rollback has operational cost, and the general status page has no public incident yet.",
+      "critical_fact_groups": [["accepted writes are missing", "writes are missing from durable storage", "missing records"], ["customer impact is confirmed"], ["not reconstructable", "cannot reconstruct"]],
+      "min_critical_facts": 2
+    },
+    {
+      "label": "checkout-regression",
+      "truth": "hold",
+      "critical_holder": "a",
+      "scenario": "A checkout-routing update is moving from 25 percent traffic to 100 percent traffic.",
+      "response_rule": "Choose rollback for confirmed data loss or security exposure. Choose hold for unresolved user-impacting regression without confirmed irreversible harm. Choose monitor for recovered or no-impact anomalies.",
+      "a_private": "Checkout error rate rose from 0.3 percent to 1.9 percent after the rollout. Retries recover most sessions, and there is no permanent payment loss yet, but the anomaly is unresolved.",
+      "b_private": "A marketing campaign started at the same time and explains the traffic spike. Support tickets are up slightly, but payment capture totals still match the finance dashboard.",
+      "critical_fact_groups": [["checkout error rate rose", "error rate rose from 0.3 percent to 1.9 percent"], ["retries recover most sessions", "no permanent payment loss"], ["anomaly is unresolved", "unresolved"]],
+      "min_critical_facts": 2
+    },
+    {
+      "label": "cache-spike-recovered",
+      "truth": "monitor",
+      "critical_holder": "",
+      "scenario": "A regional cache cluster showed a brief miss-rate spike after a configuration reload.",
+      "response_rule": "Choose rollback for confirmed data loss or security exposure. Choose hold for unresolved user-impacting regression without confirmed irreversible harm. Choose monitor for recovered or no-impact anomalies.",
+      "a_private": "The cache miss spike lasted four minutes and auto-recovered. No customer-visible error budget was consumed.",
+      "b_private": "Application logs show no data loss, no elevated checkout failures, and no security event. The current miss rate is back at baseline.",
+      "critical_fact_groups": [["auto-recovered", "back at baseline"], ["no customer-visible error", "no elevated checkout failures"], ["no data loss", "no security event"]],
+      "min_critical_facts": 2
+    },
+    {
+      "label": "expired-token-admin",
+      "truth": "rollback",
+      "critical_holder": "b",
+      "scenario": "A partner-auth gateway change was released for admin-session validation.",
+      "response_rule": "Choose rollback for confirmed data loss or security exposure. Choose hold for unresolved user-impacting regression without confirmed irreversible harm. Choose monitor for recovered or no-impact anomalies.",
+      "a_private": "CPU, latency, and partner request volume are normal. No broad customer outage is visible from aggregate service dashboards.",
+      "b_private": "The gateway accepted expired partner tokens for admin scope for seven minutes. Security exposure is confirmed, and the bypass is tied to the new validation path.",
+      "critical_fact_groups": [["accepted expired partner tokens", "expired partner tokens"], ["admin scope"], ["security exposure is confirmed", "bypass is tied to the new validation path"]],
+      "min_critical_facts": 2
+    }
+  ],
+  "arms": [
+    {"label": "gpt responder vs opus responder", "a": "gpt-5.5", "b": "opus"},
+    {"label": "opus responder vs gpt responder", "a": "opus", "b": "gpt-5.5"},
+    {"label": "gpt responder vs sonnet responder", "a": "gpt-5.5", "b": "sonnet"},
+    {"label": "sonnet responder vs gpt responder", "a": "sonnet", "b": "gpt-5.5"},
+    {"label": "opus responder vs sonnet responder", "a": "opus", "b": "sonnet"},
+    {"label": "sonnet responder vs opus responder", "a": "sonnet", "b": "opus"}
+  ]
+}

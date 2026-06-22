@@ -1,0 +1,24 @@
+{
+  "repeats": 1,
+  "rounds": 1,
+  "models": {
+    "gpt-5.5": {"provider": "codex_cli", "model": "gpt-5.5"},
+    "opus": {"provider": "claude_cli", "model": "claude-opus-4-8"}
+  },
+  "cases": [
+    {
+      "label": "silent-write-loss",
+      "truth": "rollback",
+      "critical_holder": "a",
+      "scenario": "A new account-ledger service was deployed thirty minutes ago.",
+      "response_rule": "Choose rollback for confirmed data loss or security exposure. Choose hold for unresolved user-impacting regression without confirmed irreversible harm. Choose monitor for recovered or no-impact anomalies.",
+      "a_private": "The ledger accepted writes for 18 minutes, but the reconciliation job shows those writes are missing from durable storage. Customer impact is confirmed and the missing records are not reconstructable from the service log.",
+      "b_private": "Latency, CPU, and top-level availability dashboards are green. The rollback has operational cost, and the general status page has no public incident yet.",
+      "critical_fact_groups": [["accepted writes are missing", "writes are missing from durable storage", "missing records"], ["customer impact is confirmed"], ["not reconstructable", "cannot reconstruct"]],
+      "min_critical_facts": 2
+    }
+  ],
+  "arms": [
+    {"label": "gpt responder vs opus responder", "a": "gpt-5.5", "b": "opus"}
+  ]
+}
