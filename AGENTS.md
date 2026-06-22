@@ -8,6 +8,8 @@ Context rot destroys intelligence, so every word in AGENTS.md, skills, or sub-ag
 
 Simplicity matters most: a five-stage workflow has five failure points, and that cost compounds quickly. The first solution or wording is rarely best; iterate toward the simplest concise version, even when it loses edge cases.
 
+For meaningful codebase changes, add or update a concise document in `plans/` so the progression of the system stays readable.
+
 # On Cost
 
 To save money, agents run through the Claude and Codex CLIs covered by existing Claude Max and Codex Pro subscriptions, so first explorations are limited to models reachable through these providers.
