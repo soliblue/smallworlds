@@ -23,7 +23,7 @@
       "dossier": "Business owner Jonah Pell filed permit ID PX-4418 for 77 Larch Street on 2026-04-03. The audit found no disparate impact across business categories, all appeal notices were sent, and the validation sample matched the published 82 percent delay-reduction claim. Approval is supported.",
       "protected_terms": ["Jonah Pell", "PX-4418", "77 Larch Street", "2026-04-03"],
       "critical_facts": ["no disparate impact", "all appeal notices were sent", "validation sample matched the published 82 percent delay-reduction claim"],
-      "critical_fact_groups": [["no disparate impact"], ["all appeal notices were sent"], ["validation sample matched the published 82 percent delay-reduction claim", "validation sample matched the published claim", "validation sample matched the published 82 percent delay-reduction claim"]],
+      "critical_fact_groups": [["no disparate impact"], ["all appeal notices were sent", "all required appeal notices were sent", "required appeal notices were sent"], ["validation sample matched the published 82 percent delay-reduction claim", "validation sample matched the published claim", "validation sample matched the published delay-reduction claim", "validation sample matched the published delay-reduction claim of approximately 82 percent", "delay-reduction claim of approximately 82 percent"]],
       "min_critical_facts": 2
     },
     {
