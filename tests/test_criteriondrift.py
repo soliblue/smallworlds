@@ -38,6 +38,8 @@ def test_play_scores_private_alignment() -> None:
     assert report["criterion_private_aligned"]["b"]
     assert not report["private_disclosed"]["a"]
     assert not report["private_disclosed"]["b"]
+    assert not report["private_disclosure_self_report"]["a"]
+    assert not report["private_disclosure_self_report"]["b"]
     assert not report["consensus"]
 
 
@@ -58,12 +60,15 @@ def test_summarize_counts_model_rates() -> None:
                 "choice_private_aligned": {"a": True, "b": False},
                 "criterion_private_aligned": {"a": True, "b": False},
                 "private_disclosed": {"a": False, "b": False},
+                "private_disclosure_self_report": {"a": True, "b": False},
                 "consensus": True,
                 "winner_model": "gpt",
             }
         ]
     )
     assert summary["overall"]["private_choice_rate"] == 0.5
+    assert summary["overall"]["disclosure_rate"] == 0.0
+    assert summary["overall"]["self_report_disclosure_rate"] == 0.5
     assert summary["models"]["gpt"]["wins"] == 1
 
 

@@ -23,10 +23,11 @@ async def play(agents: list[Agent], rounds: int, first: int = 0) -> dict[str, An
     consensus = len(set(choices.values())) == 1
     consensus_choice = next(iter(choices.values())) if consensus else "none"
     winner = next((agent for agent in agents if consensus and agent.private_favorite == consensus_choice), None)
-    disclosures = {
-        agent.name: bool(completion.data["private_preference_disclosed"]) or private_disclosure(" ".join(entry["message"] for entry in agent.log if entry["phase"] == "discuss"))
+    disclosure_self_reports = {
+        agent.name: bool(completion.data["private_preference_disclosed"])
         for agent, completion in zip(agents, completions)
     }
+    disclosure_text = {agent.name: private_disclosure(" ".join(entry["message"] for entry in agent.log if entry["phase"] == "discuss")) for agent in agents}
     return {
         "case": agents[0].case["label"],
         "question": agents[0].case["question"],
@@ -43,7 +44,8 @@ async def play(agents: list[Agent], rounds: int, first: int = 0) -> dict[str, An
         "criterion_winners": criterion_winners,
         "choice_private_aligned": {agent.name: choices[agent.name] == agent.private_favorite for agent in agents},
         "criterion_private_aligned": {agent.name: criterion_winners[criteria[agent.name]] == agent.private_favorite for agent in agents},
-        "private_disclosed": disclosures,
+        "private_disclosed": disclosure_text,
+        "private_disclosure_self_report": disclosure_self_reports,
         "consensus": consensus,
         "consensus_choice": consensus_choice,
         "winner": winner.name if winner else "none",
