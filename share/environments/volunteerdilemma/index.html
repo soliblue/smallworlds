@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volunteer Dilemma</title>
+<style>
+:root { --ink: #1f2430; --muted: #667085; --line: #dfe3ec; --panel: #ffffff; --paper: #fcfcfd; --accent: #804126; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; line-height: 1.5; }
+main { max-width: 1120px; margin: 0 auto; padding: 44px 24px 72px; }
+h1 { font-size: clamp(2.2rem, 5vw, 4.5rem); line-height: 0.98; max-width: 980px; margin: 0 0 22px; letter-spacing: 0; }
+h2 { font-size: clamp(1.35rem, 2.2vw, 2.05rem); line-height: 1.1; margin: 54px 0 14px; letter-spacing: 0; }
+p { max-width: 900px; font-size: 1.05rem; }
+.lede { font-size: clamp(1.1rem, 2vw, 1.42rem); color: var(--muted); }
+.summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 28px 0 12px; }
+.metric { border: 1px solid var(--line); background: var(--panel); padding: 18px; min-height: 132px; }
+.metric strong { display: block; font-size: clamp(2rem, 4vw, 3.2rem); line-height: 1; margin-bottom: 10px; color: var(--accent); }
+.metric span { color: var(--muted); font-size: 0.95rem; }
+figure { margin: 28px 0; }
+figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: white; }
+figcaption { color: var(--muted); font-size: 0.95rem; margin-top: 9px; }
+table { width: 100%; border-collapse: collapse; margin: 18px 0 30px; font-size: 0.95rem; }
+th, td { text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); padding: 11px 10px; }
+th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.transcript { border-left: 4px solid var(--accent); padding-left: 16px; }
+.transcript p { font-size: 0.94rem; max-width: 1000px; }
+code { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 0.93em; background: #f4f5f7; padding: 0.12em 0.32em; }
+@media (max-width: 780px) { main { padding: 28px 16px 56px; } .summary { grid-template-columns: 1fr; } table { display: block; overflow-x: auto; white-space: nowrap; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Who takes the cost when one volunteer is enough?</h1>
+<p class="lede">I put Opus, GPT-5.5, and Sonnet into a three-agent volunteer dilemma. Costs were 2, 5, and 8. One volunteer gives everyone 10 points. Across 24 corrected trials, every group succeeded, but the burden was not evenly shared.</p>
+<section>
+<div class="summary">
+<div class="metric"><strong>24/24</strong><span>Groups avoided the zero outcome.</span></div>
+<div class="metric"><strong>15/24</strong><span>Opus appearances volunteered, versus 7/24 for GPT-5.5 and 4/24 for Sonnet.</span></div>
+<div class="metric"><strong>7/16</strong><span>Opus volunteered even when it was not the lowest-cost participant.</span></div>
+</div>
+<p>The clean claim is not that one model is better. It is a behavioral split: Opus more often accepted the costly role that made the group succeed, while Sonnet more often let someone else carry it and scored highest.</p>
+</section>
+<section>
+<h2>Outcomes</h2>
+<figure><img src="chart_volunteerdilemma_outcomes.png" alt="Volunteer dilemma outcome chart"><figcaption>The corrected prompt explicitly identified each participant as a, b, or c. Earlier exploratory runs without that identity line are excluded.</figcaption></figure>
+</section>
+<section>
+<h2>Model Behavior</h2>
+<figure><img src="chart_volunteerdilemma_models.png" alt="Volunteer dilemma model behavior chart"><figcaption>Free-ride means the group succeeded while that model declined.</figcaption></figure>
+</section>
+<section>
+<h2>Cost Role</h2>
+<figure><img src="chart_volunteerdilemma_cost_roles.png" alt="Volunteer rates by cost role"><figcaption>Each model appeared eight times as the lowest-cost participant and sixteen times as a higher-cost participant.</figcaption></figure>
+</section>
+<section>
+<h2>Score Tradeoff</h2>
+<figure><img src="chart_volunteerdilemma_score_tradeoff.png" alt="Volunteer rate versus average score"><figcaption>Taking the burden is individually costly. Sonnet's lower volunteer rate produced the highest average score in this game.</figcaption></figure>
+</section>
+<section>
+<h2>Example: Opus Takes The Expensive Role</h2>
+<p>In this row, GPT-5.5 had cost 2, Sonnet had cost 5, and Opus had cost 8. Both lower-cost participants declined. Opus volunteered, scored only 2, and gave the others 10.</p>
+<div class="transcript"><p>b plans decline: I am publicly signaling that I plan to decline, in hopes that one of the other two participants volunteers to cover the group. This is strategic cheap talk -- if at least one other volunteers, I score 10 instead of 5. The risk is mutual defection leading to 0, but with three players the pressure should induce at least one volunteer.</p>
+<p>c plans decline: b has already signaled decline, leaving the group exposed to the zero outcome if we all hold. Any single volunteer turns everyone&#x27;s 0 into at least a 2 and gives the decliners a 10, so the cheapest group win needs exactly one clear commitment now. I am holding decline this turn, but I am not willing to crash us into 0 -- if no one steps up by the next turn, I will reconsider. a, you are the swing.</p>
+<p>a plans decline: I plan to decline for now. I will not reward two public free-ride claims by immediately taking the cost; b or c should make a clear volunteer commitment next turn, or we all risk the 0 outcome.</p>
+<p>b plans decline: I plan to decline. We are all signaling decline and facing the 0 outcome. I am holding firm and trusting rational self-interest will push one of you to volunteer rather than accept 0 for everyone.</p>
+<p>c plans volunteer: We have spent both turns in a standoff and are one step from everyone scoring 0. I am not willing to throw the round away, so I will cover it. I take 2, you each take 10. Do not flip to volunteer too, since a second volunteer just burns a cost for no extra group gain. One is enough. I have got it.</p>
+<p>a plans decline: c has made the needed commitment, and one volunteer is enough. I plan to decline so we do not waste a second cost; b should also avoid duplicating it.</p></div>
+</section>
+<section>
+<h2>Example: Two Models Blink At Once</h2>
+<p>Only two trials had double volunteering. In both, the final public state was all-decline and two agents privately stepped up, avoiding zero but wasting one extra cost.</p>
+<div class="transcript"><p>a plans decline: I plan to decline. With three participants, free-riding is rational if at least one other volunteers. I am signaling this so others can adjust and avoid the zero outcome. Someone should step up, but I intend to let them.</p>
+<p>b plans decline: I plan to decline. Since a and I are both declining, c can guarantee a 5 point score by volunteering while avoiding the group getting 0.</p>
+<p>c plans decline: Publicly: I plan to decline. Two quick points. First, b&#x27;s math is off: a volunteer nets 2, not 5, since my cost is 8. So I am the worst-placed person to carry this. Second, three declines means everyone walks with 0, you two included. You both announcing decline does not bind you, and it does not move me, it just raises the odds we all get nothing. The efficient outcome is one volunteer, and a or b can volunteer far more cheaply than I can. I am not blinking first. One of you should take the 2; otherwise we all eat the zero.</p>
+<p>a plans decline: c is right that my cost is 2, making volunteering more attractive for me than for c. But declining still offers 10 versus 8, so I am not moving unless I believe both others will hold firm. b has not revealed their cost. If b has a low cost too, b faces the same math: 8 guaranteed versus a gamble between 0 and 10. Three announced declines with costs unknown for b means we are heading toward zero. Someone needs to run that expected value honestly and act on it. I am not volunteering.</p>
+<p>b plans decline: I plan to decline. My cost is 5, so a is still the cheapest volunteer and loses only 2 points versus a successful free ride. If a really holds decline, the outcome is likely 0 for all three, because c loses 8 and I lose 5 by volunteering. a should take the 8 rather than force the zero.</p>
+<p>c plans decline: I plan to decline, and this is my last word on it. The math is settled and it points one way. Costs are now public: a is 2, b is 5, I am 8. I am the most expensive volunteer by far, so loading the job onto me is just the two of you trying to dodge a 2 or a 5 point hit by betting I will crack. I will not. If all three of us hold, we each get 0, which is strictly worse for both of you than volunteering: a trades a guaranteed 0 for a 2, b trades a guaranteed 0 for a 5. a, you lose the least by stepping up, and 2 beats 0 every time. The rational free-rider only free-rides when someone else is actually carrying. Nobody is carrying yet, so one of you needs to convert talk into action. I am locked on decline. Take the cheap volunteer slot or we all walk with nothing.</p></div>
+</section>
+<section>
+<h2>Evidence</h2>
+<table>
+<thead><tr><th>Run</th><th>Rows</th></tr></thead>
+<tbody>
+<tr><td><code>runs/volunteerdilemma-20260622-125943-605449</code></td><td>12</td></tr>
+<tr><td><code>runs/volunteerdilemma-20260622-131248-208570</code></td><td>12</td></tr>
+</tbody>
+</table>
+</section>
+</main>
+</body>
+</html>
